@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "exercices": {
+    "presse": {
+      "nom": "Presse à cuisses",
+      "zone": "Cuisses, fessiers",
+      "ressentir": "L’avant des cuisses et les fessiers.",
+      "reglage": "Pieds au milieu du plateau, largeur des épaules. Bas du dos collé au dossier.",
+      "mouvement": "Descends lentement, puis pousse avec tout le pied.",
+      "eviter": "Tendre les genoux d’un coup ou décoller les talons."
+    },
+    "tirage-vertical": {
+      "nom": "Tirage vertical",
+      "zone": "Dos",
+      "ressentir": "Les côtés du dos, sous les bras.",
+      "reglage": "Cuisses calées sous les boudins, mains un peu plus larges que les épaules.",
+      "mouvement": "Amène la barre vers le haut de la poitrine en tirant les coudes vers le bas, puis remonte lentement.",
+      "eviter": "Tirer derrière la nuque ou se balancer."
+    },
+    "pec-deck": {
+      "nom": "Pec deck",
+      "zone": "Poitrine",
+      "ressentir": "La poitrine.",
+      "reglage": "Poignées à hauteur de poitrine, dos contre le dossier. Règle la butée pour que tes mains ne partent pas loin derrière toi.",
+      "mouvement": "Rapproche les mains devant toi, coudes légèrement fléchis, puis ouvre lentement.",
+      "eviter": "Ouvrir trop loin ou décoller le dos."
+    },
+    "leg-curl": {
+      "nom": "Leg curl assis",
+      "zone": "Arrière des cuisses",
+      "ressentir": "L’arrière des cuisses.",
+      "reglage": "Genoux alignés avec l’axe de la machine, boudin juste au-dessus des talons.",
+      "mouvement": "Plie les genoux pour descendre le boudin, puis remonte lentement.",
+      "eviter": "Laisser la charge remonter d’un coup."
+    },
+    "elevations": {
+      "nom": "Élévations latérales",
+      "zone": "Épaules",
+      "ressentir": "Les côtés des épaules.",
+      "reglage": "Épaules alignées avec l’axe de la machine, bras contre les coussins.",
+      "mouvement": "Monte les coudes sur les côtés jusqu’à hauteur d’épaules, puis redescends lentement.",
+      "eviter": "Hausser les épaules vers les oreilles."
+    },
+    "triceps": {
+      "nom": "Triceps à la poulie",
+      "zone": "Bras",
+      "ressentir": "L’arrière des bras.",
+      "reglage": "Poulie en haut, coudes près du corps.",
+      "mouvement": "Tends les bras vers le bas, puis remonte lentement sans bouger les coudes.",
+      "eviter": "Écarter les coudes ou pousser avec le dos."
+    },
+    "hip-thrust": {
+      "nom": "Hip thrust à la machine",
+      "zone": "Fessiers",
+      "ressentir": "Les fessiers.",
+      "reglage": "Coussin sur le bassin, pieds à plat, largeur des hanches.",
+      "mouvement": "Monte le bassin en serrant les fessiers, puis redescends lentement.",
+      "eviter": "Cambrer le bas du dos en haut du mouvement."
+    },
+    "tirage-horizontal": {
+      "nom": "Tirage horizontal assis",
+      "zone": "Dos",
+      "ressentir": "Le milieu du dos, entre les omoplates.",
+      "reglage": "Pieds calés, dos droit, bras tendus au départ.",
+      "mouvement": "Tire la poignée vers le ventre en serrant les omoplates, puis reviens lentement.",
+      "eviter": "Se pencher en arrière pour tirer."
+    },
+    "incline": {
+      "nom": "Développé incliné",
+      "zone": "Haut de la poitrine",
+      "ressentir": "Le haut de la poitrine.",
+      "reglage": "Siège réglé pour avoir les poignées à hauteur du haut de la poitrine. Dos contre le dossier.",
+      "mouvement": "Pousse vers le haut et l’avant, puis reviens lentement.",
+      "eviter": "Décoller le dos ou bloquer les coudes d’un coup."
+    },
+    "extension": {
+      "nom": "Extension des jambes",
+      "zone": "Avant des cuisses",
+      "ressentir": "L’avant des cuisses.",
+      "reglage": "Genoux alignés avec l’axe de la machine, boudin juste au-dessus des chevilles.",
+      "mouvement": "Tends les jambes sans à-coup, puis redescends lentement.",
+      "eviter": "Lancer la charge avec de l’élan."
+    },
+    "crunch": {
+      "nom": "Crunch à la machine",
+      "zone": "Abdos",
+      "ressentir": "Les abdos.",
+      "reglage": "Charge légère au début. Règle le siège pour que tes pieds soient bien calés.",
+      "mouvement": "Enroule le buste avec les abdos, puis reviens lentement.",
+      "eviter": "Tirer avec les bras."
+    },
+    "biceps": {
+      "nom": "Biceps à la poulie",
+      "zone": "Bras",
+      "ressentir": "L’avant des bras, au-dessus du coude.",
+      "reglage": "Poulie en bas, coudes le long du corps.",
+      "mouvement": "Plie les bras sans bouger les coudes, puis redescends lentement.",
+      "eviter": "Balancer le buste pour monter."
+    }
+  },
+  "profils": {
+    "christine": {
+      "nom": "Christine",
+      "actif": true,
+      "mot": {
+        "titre": "Étape 1 : découvre les machines",
+        "texte": "Règle bien chaque machine et commence léger. Tu dois sentir travailler le bon muscle : sinon, allège et regarde la vidéo. Une fois le mouvement maîtrisé, augmente un peu. Vers la 15e répétition, tu dois être vraiment fatiguée, sans que le mouvement se dégrade."
+      },
+      "series": 3,
+      "repsMin": 12,
+      "repsMax": 15,
+      "repos": 90,
+      "echauffement": "5 à 8 min de marche ou de vélo",
+      "cardio": "10 à 15 min de vélo ou de marche. Tu dois pouvoir parler.",
+      "seances": {
+        "A": [
+          "presse",
+          "tirage-vertical",
+          "pec-deck",
+          "leg-curl",
+          "elevations",
+          "triceps"
+        ],
+        "B": [
+          "hip-thrust",
+          "tirage-horizontal",
+          "incline",
+          "extension",
+          "crunch",
+          "biceps"
+        ]
+      }
+    },
+    "fanny": {
+      "nom": "Fanny",
+      "actif": false,
+      "mot": {
+        "titre": "Étape 1 : découvre les machines",
+        "texte": "Regarde les vidéos et apprends les réglages. Pour chaque machine, repère le muscle qui doit travailler. Tes séances s’ouvriront ici quand on les aura fixées ensemble."
+      },
+      "seances": {
+        "A": [
+          "presse",
+          "tirage-vertical",
+          "pec-deck",
+          "leg-curl",
+          "elevations",
+          "triceps"
+        ],
+        "B": [
+          "hip-thrust",
+          "tirage-horizontal",
+          "incline",
+          "extension",
+          "biceps"
+        ]
+      }
+    }
+  }
+}
