@@ -50,11 +50,11 @@ const ligneExo = id => `<button data-a="aller" data-vers="exo-${id}"><span><b>${
 
 const ecrans = {
   choix() {
-    return haut('Bienvenue', { logo: 1 }) + `<div class="corps"><p>À qui est ce téléphone ? Tes kilos et tes répétitions seront enregistrés ici.</p>${Object.entries(P.profils).map(([k, p]) => `<button class="carte profil" data-a="moi" data-k="${k}"><span class="initiale">${esc(p.nom[0])}</span><b>${esc(p.nom)}</b>${ico(I.suite)}</button>`).join('')}<button class="btn nu" data-a="aller" data-vers="coach">Espace coach</button></div>`;
+    return haut('Bienvenue', { logo: 1 }) + `<div class="corps"><p>À qui est ce téléphone ? Tes kilos et tes répétitions seront enregistrés ici.</p>${Object.entries(P.profils).map(([k, p]) => `<button class="carte profil" data-a="moi" data-k="${k}"><span class="initiale">${esc(p.nom[0])}</span><b>${esc(p.nom)}</b>${ico(I.suite)}</button>`).join('')}<button class="carte profil" data-a="entreeCoach"><span class="initiale">T</span><span><b>Thomas</b><span class="gris">Espace coach</span></span>${ico(I.suite)}</button></div>`;
   },
   accueil() {
     const ordre = Object.keys(P.profils).sort((a, b) => (b === D.moi) - (a === D.moi));
-    return haut('Muscu', { logo: 1 }) + `<div class="corps">${D.encours ? `<section class="carte"><h2>Séance ${esc(D.encours.seance)} en cours</h2><p class="gris">${pluriel(nbFaites(D.encours), 'série')} sur ${nbTotal(D.encours)}</p><button class="btn" data-a="aller" data-vers="seance">Reprendre</button></section>` : ''}${ordre.map(k => { const p = P.profils[k], a = k === D.moi; return `<button class="carte profil" data-a="aller" data-vers="profil-${k}"><span class="initiale">${esc(p.nom[0])}</span><span><b>${esc(p.nom)}</b><span class="gris">${a ? (p.actif ? 'Prochaine séance : ' + prochaine() : esc(p.mot.titre)) : 'Voir son programme'}</span></span>${ico(I.suite)}</button>`; }).join('')}${partage()}${installer()}<button class="btn nu" data-a="changer">Ce téléphone est celui de ${esc(moi().nom)}. Changer</button><button class="btn nu" data-a="aller" data-vers="coach">Espace coach</button></div>`;
+    return haut('Muscu', { logo: 1 }) + `<div class="corps">${C.coach ? `<section class="carte mot"><small>Mode coach</small><p>Tu vois l’appli comme ${esc(moi().nom)}. Ce que tu notes ici reste sur ton téléphone.</p><button class="btn" data-a="aller" data-vers="coach">Revenir à l’espace coach</button></section>` : ''}${D.encours ? `<section class="carte"><h2>Séance ${esc(D.encours.seance)} en cours</h2><p class="gris">${pluriel(nbFaites(D.encours), 'série')} sur ${nbTotal(D.encours)}</p><button class="btn" data-a="aller" data-vers="seance">Reprendre</button></section>` : ''}${ordre.map(k => { const p = P.profils[k], a = k === D.moi; return `<button class="carte profil" data-a="aller" data-vers="profil-${k}"><span class="initiale">${esc(p.nom[0])}</span><span><b>${esc(p.nom)}</b><span class="gris">${a ? (p.actif ? 'Prochaine séance : ' + prochaine() : esc(p.mot.titre)) : 'Voir son programme'}</span></span>${ico(I.suite)}</button>`; }).join('')}${partage()}${installer()}<button class="btn nu" data-a="changer">${C.coach ? 'Quitter l’espace de ' + esc(moi().nom) : `Ce téléphone est celui de ${esc(moi().nom)}. Changer`}</button>${API && !C.coach ? '<button class="btn nu" data-a="aller" data-vers="coach">Espace coach</button>' : ''}</div>`;
   },
   profil(k) {
     const p = P.profils[k]; if (!p) return ecrans.accueil();
@@ -133,8 +133,8 @@ function aller(v) { if ('#' + v === location.hash) return afficher(); pile++; lo
 function afficher(garderPosition) {
   if (!P) return;
   let [nom, arg] = route();
-  const pourCoach = ['coach', 'suivi', 'reglerprofil', 'reglerexos', 'reglerexo'].includes(nom);
-  if (!pourCoach && (!D.moi || !P.profils[D.moi])) nom = 'choix';
+  let pourCoach = ['coach', 'suivi', 'reglerprofil', 'reglerexos', 'reglerexo', 'github'].includes(nom);
+  if (!pourCoach && (!D.moi || !P.profils[D.moi])) { nom = C.coach ? 'coach' : 'choix'; pourCoach = !!C.coach; }
   if (!Object.hasOwn(ecrans, nom)) nom = 'accueil';
   if ((nom === 'seance' || nom === 'fin') && !D.encours) nom = 'accueil';
   const cle = nom + (arg || ''), change = cle !== courant;

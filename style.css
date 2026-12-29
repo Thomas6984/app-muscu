@@ -88,6 +88,7 @@ dialog::backdrop{background:rgb(10 12 18/.55)}
 #info.on{opacity:1;transform:none}
 label{font-weight:500}
 .code{text-transform:uppercase;letter-spacing:.12em;font-weight:600;text-align:center;font-size:20px}
+.etapes{margin:0;padding-left:22px;display:grid;gap:8px}
 .champs{display:grid;gap:6px}
 .champs label{font-size:15px;color:var(--gris)}
 .deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
