@@ -8,7 +8,7 @@ const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></
 const I = { retour: 'M15 5l-7 7 7 7', suite: 'M9 5l7 7-7 7', check: 'M5 12.5l4.5 4.5L19 7.5', maison: 'M4 11l8-7 8 7v9H4z', halt: 'M2 12h20M6 6v12M18 6v12', hist: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', play: 'M8 5l11 7-11 7z' };
 
 let P = null, videos = {};
-let D = { moi: null, seances: [], encours: null, reglages: {} };
+let D = { moi: null, seances: [], encours: null, reglages: {}, code: null, codeQui: null, aSupprimer: [] };
 
 /* ---------- données ---------- */
 function lire() {
@@ -50,11 +50,11 @@ const ligneExo = id => `<button data-a="aller" data-vers="exo-${id}"><span><b>${
 
 const ecrans = {
   choix() {
-    return haut('Bienvenue', { logo: 1 }) + `<div class="corps"><p>À qui est ce téléphone ? Tes kilos et tes répétitions seront enregistrés ici.</p>${Object.entries(P.profils).map(([k, p]) => `<button class="carte profil" data-a="moi" data-k="${k}"><span class="initiale">${esc(p.nom[0])}</span><b>${esc(p.nom)}</b>${ico(I.suite)}</button>`).join('')}</div>`;
+    return haut('Bienvenue', { logo: 1 }) + `<div class="corps"><p>À qui est ce téléphone ? Tes kilos et tes répétitions seront enregistrés ici.</p>${Object.entries(P.profils).map(([k, p]) => `<button class="carte profil" data-a="moi" data-k="${k}"><span class="initiale">${esc(p.nom[0])}</span><b>${esc(p.nom)}</b>${ico(I.suite)}</button>`).join('')}<button class="btn nu" data-a="aller" data-vers="coach">Espace coach</button></div>`;
   },
   accueil() {
     const ordre = Object.keys(P.profils).sort((a, b) => (b === D.moi) - (a === D.moi));
-    return haut('Muscu', { logo: 1 }) + `<div class="corps">${D.encours ? `<section class="carte"><h2>Séance ${esc(D.encours.seance)} en cours</h2><p class="gris">${pluriel(nbFaites(D.encours), 'série')} sur ${nbTotal(D.encours)}</p><button class="btn" data-a="aller" data-vers="seance">Reprendre</button></section>` : ''}${ordre.map(k => { const p = P.profils[k], a = k === D.moi; return `<button class="carte profil" data-a="aller" data-vers="profil-${k}"><span class="initiale">${esc(p.nom[0])}</span><span><b>${esc(p.nom)}</b><span class="gris">${a ? (p.actif ? 'Prochaine séance : ' + prochaine() : esc(p.mot.titre)) : 'Voir son programme'}</span></span>${ico(I.suite)}</button>`; }).join('')}${installer()}<button class="btn nu" data-a="changer">Ce téléphone est celui de ${esc(moi().nom)}. Changer</button></div>`;
+    return haut('Muscu', { logo: 1 }) + `<div class="corps">${D.encours ? `<section class="carte"><h2>Séance ${esc(D.encours.seance)} en cours</h2><p class="gris">${pluriel(nbFaites(D.encours), 'série')} sur ${nbTotal(D.encours)}</p><button class="btn" data-a="aller" data-vers="seance">Reprendre</button></section>` : ''}${ordre.map(k => { const p = P.profils[k], a = k === D.moi; return `<button class="carte profil" data-a="aller" data-vers="profil-${k}"><span class="initiale">${esc(p.nom[0])}</span><span><b>${esc(p.nom)}</b><span class="gris">${a ? (p.actif ? 'Prochaine séance : ' + prochaine() : esc(p.mot.titre)) : 'Voir son programme'}</span></span>${ico(I.suite)}</button>`; }).join('')}${partage()}${installer()}<button class="btn nu" data-a="changer">Ce téléphone est celui de ${esc(moi().nom)}. Changer</button><button class="btn nu" data-a="aller" data-vers="coach">Espace coach</button></div>`;
   },
   profil(k) {
     const p = P.profils[k]; if (!p) return ecrans.accueil();
@@ -66,11 +66,11 @@ const ecrans = {
     const e = D.encours; if (!e) return ecrans.accueil();
     const p = moi();
     return haut('Séance ' + e.seance, { retour: 'accueil', sous: `${pluriel(nbFaites(e), 'série')} sur ${nbTotal(e)}`, droite: '<button class="btn court" data-a="terminer">Terminer</button>' }) +
-      `<div class="corps"><section class="carte"><label class="case"><input type="checkbox" data-c="echauffement" ${e.echauffement ? 'checked' : ''}><span>Échauffement : ${esc(p.echauffement)}</span></label></section>${Object.keys(e.sets).map(carteExo).join('')}<button class="btn" data-a="terminer">Terminer la séance</button><button class="btn danger" data-a="abandonner">Abandonner la séance</button></div>`;
+      `<div class="corps">${p.echauffement ? `<section class="carte"><label class="case"><input type="checkbox" data-c="echauffement" ${e.echauffement ? 'checked' : ''}><span>Échauffement : ${esc(p.echauffement)}</span></label></section>` : ''}${Object.keys(e.sets).map(carteExo).join('')}<button class="btn" data-a="terminer">Terminer la séance</button><button class="btn danger" data-a="abandonner">Abandonner la séance</button></div>`;
   },
   fin() {
     const e = D.encours; if (!e) return ecrans.accueil();
-    return haut(`Séance ${e.seance} terminée`, { retour: 'seance' }) + `<div class="corps"><section class="carte"><h2>Il reste le cardio</h2><p>${esc(moi().cardio)}</p><label class="case"><input type="checkbox" data-c="cardio" ${e.cardio ? 'checked' : ''}><span>Cardio fait</span></label></section><section class="carte"><h2>Comment était la séance ?</h2><div class="choix" role="group" aria-label="Ressenti">${['Facile', 'Bien', 'Dur'].map(r => `<button data-a="ressenti" data-r="${r}" aria-pressed="${e.ressenti === r}">${r}</button>`).join('')}</div></section><section class="carte"><h2><label for="note">Un mot pour Thomas</label></h2><textarea id="note" data-c="note" placeholder="Ce qui a été facile, difficile ou douloureux">${esc(e.note)}</textarea></section><button class="btn clair" data-a="bilan" data-id="encours">Envoyer mon bilan à Thomas</button><button class="btn" data-a="enregistrer">Enregistrer la séance</button></div>`;
+    return haut(`Séance ${e.seance} terminée`, { retour: 'seance' }) + `<div class="corps"><section class="carte"><h2>Il reste le cardio</h2><p>${esc(moi().cardio)}</p><label class="case"><input type="checkbox" data-c="cardio" ${e.cardio ? 'checked' : ''}><span>Cardio fait</span></label></section><section class="carte"><h2>Comment était la séance ?</h2><div class="choix" role="group" aria-label="Ressenti">${['Facile', 'Bien', 'Dur'].map(r => `<button data-a="ressenti" data-r="${r}" aria-pressed="${e.ressenti === r}">${r}</button>`).join('')}</div></section><section class="carte"><h2><label for="note">Un mot pour Thomas</label></h2><textarea id="note" data-c="note" placeholder="Ce qui a été facile, difficile ou douloureux">${esc(e.note)}</textarea></section>${partageActif() ? '<p class="gris">Thomas verra cette séance dès qu’elle sera enregistrée.</p>' : '<button class="btn clair" data-a="bilan" data-id="encours">Envoyer mon bilan à Thomas</button>'}<button class="btn" data-a="enregistrer">Enregistrer la séance</button></div>`;
   },
   exercices() {
     return haut('Exercices') + `<div class="corps">${Object.entries(moi().seances).map(([l, L]) => `<p class="sec">Séance ${l}</p><section class="carte liste">${L.map(ligneExo).join('')}</section>`).join('')}</div>`;
@@ -78,17 +78,20 @@ const ecrans = {
   exo(id) {
     const x = P.exercices[id]; if (!x) return ecrans.exercices();
     const h = miennes().filter(s => s.sets[id]).slice(0, 6);
-    return haut(x.nom, { retour: 'exercices', sous: x.zone }) + `<div class="corps">${video(x.nom)}${[['À ressentir', x.ressentir], ['Réglage', x.reglage], ['Mouvement', x.mouvement], ['À éviter', x.eviter]].map(([t, v]) => `<section class="carte" style="gap:4px"><h3>${t}</h3><p>${esc(v)}</p></section>`).join('')}<section class="carte"><h3><label for="reglage">Mes réglages de machine</label></h3><input class="champ" id="reglage" data-c="reglage" data-id="${id}" value="${esc(D.reglages[id])}" placeholder="Exemple : siège 4, dossier 2" autocomplete="off"></section>${h.length ? `<section class="carte"><h3>Mes dernières séances</h3>${h.map(s => `<p><span class="gris">${jour(s.date)}</span><br>${resume(s.sets[id])}</p>`).join('')}</section>` : ''}</div>`;
+    return haut(x.nom, { retour: 'exercices', sous: x.zone }) + `<div class="corps">${video(x)}${[['À ressentir', x.ressentir], ['Réglage', x.reglage], ['Mouvement', x.mouvement], ['À éviter', x.eviter]].map(([t, v]) => `<section class="carte" style="gap:4px"><h3>${t}</h3><p>${esc(v)}</p></section>`).join('')}<section class="carte"><h3><label for="reglage">Mes réglages de machine</label></h3><input class="champ" id="reglage" data-c="reglage" data-id="${id}" value="${esc(D.reglages[id])}" placeholder="Exemple : siège 4, dossier 2" autocomplete="off"></section>${h.length ? `<section class="carte"><h3>Mes dernières séances</h3>${h.map(s => `<p><span class="gris">${jour(s.date)}</span><br>${resume(s.sets[id])}</p>`).join('')}</section>` : ''}</div>`;
   },
   historique() {
     const L = miennes();
-    return haut('Historique') + `<div class="corps">${L.length ? L.map(s => `<section class="carte"><div class="tete"><div><h2>${jour(s.date)}</h2><p class="gris">Séance ${esc(s.seance)}${s.ressenti ? ', ' + s.ressenti.toLowerCase() : ''}${s.cardio ? ', cardio fait' : ''}</p></div></div>${Object.entries(s.sets).map(([id, t]) => `<p><b>${esc(exo(id).nom)}</b><br>${resume(t)}</p>`).join('')}${s.note ? `<p class="gris">${esc(s.note)}</p>` : ''}<button class="btn clair" data-a="bilan" data-id="${esc(s.id)}">Envoyer à Thomas</button><button class="btn danger" data-a="supprimer" data-id="${esc(s.id)}">Supprimer</button></section>`).join('') : '<section class="carte"><h2>Aucune séance pour le moment</h2><p class="gris">Tes séances terminées apparaîtront ici.</p></section>'}<section class="carte"><h2>Sauvegarde</h2><p class="gris">Tes notes sont seulement sur ce téléphone. Garde une copie de temps en temps.</p><button class="btn clair" data-a="sauver">Sauvegarder mes notes</button><button class="btn nu" data-a="restaurer">Restaurer une sauvegarde</button><input type="file" id="fichier" accept="application/json,.json" hidden></section></div>`;
+    return haut('Historique') + `<div class="corps">${L.length ? L.map(s => `<section class="carte"><div class="tete"><div><h2>${jour(s.date)}</h2><p class="gris">Séance ${esc(s.seance)}${s.ressenti ? ', ' + s.ressenti.toLowerCase() : ''}${s.cardio ? ', cardio fait' : ''}</p></div></div>${Object.entries(s.sets).map(([id, t]) => `<p><b>${esc(exo(id).nom)}</b><br>${resume(t)}</p>`).join('')}${s.note ? `<p class="gris">${esc(s.note)}</p>` : ''}${partageActif() ? etatEnvoi(s) : `<button class="btn clair" data-a="bilan" data-id="${esc(s.id)}">Envoyer à Thomas</button>`}<button class="btn danger" data-a="supprimer" data-id="${esc(s.id)}">Supprimer</button></section>`).join('') : '<section class="carte"><h2>Aucune séance pour le moment</h2><p class="gris">Tes séances terminées apparaîtront ici.</p></section>'}<section class="carte"><h2>Sauvegarde</h2><p class="gris">${partageActif() ? 'Tes notes sont sur ce téléphone et dans le suivi de Thomas.' : 'Tes notes sont seulement sur ce téléphone. Garde une copie de temps en temps.'}</p><button class="btn clair" data-a="sauver">Sauvegarder mes notes</button><button class="btn nu" data-a="restaurer">Restaurer une sauvegarde</button><input type="file" id="fichier" accept="application/json,.json" hidden></section></div>`;
   }
 };
-function video(nom) {
-  let u; try { u = new URL(videos[nom]); } catch (e) { return ''; }
-  if (u.protocol !== 'https:' || !/(^|\.)(youtube\.com|youtu\.be)$/.test(u.hostname)) return '';
-  return `<a class="carte video" href="${esc(u.href)}" target="_blank" rel="noopener"><i>${ico(I.play)}</i><b>Voir la vidéo sur YouTube</b></a>`;
+function lienVideo(x) {
+  let u; try { u = new URL(x.video || videos[x.nom]); } catch (e) { return ''; }
+  return u.protocol === 'https:' && /(^|\.)(youtube\.com|youtu\.be)$/.test(u.hostname) ? u.href : '';
+}
+function video(x) {
+  const u = lienVideo(x);
+  return u ? `<a class="carte video" href="${esc(u)}" target="_blank" rel="noopener"><i>${ico(I.play)}</i><b>Voir la vidéo sur YouTube</b></a>` : '';
 }
 const resume = t => t.map(s => `${fr(s.kg)} kg × ${s.reps}`).join(', ');
 
@@ -130,7 +133,8 @@ function aller(v) { if ('#' + v === location.hash) return afficher(); pile++; lo
 function afficher(garderPosition) {
   if (!P) return;
   let [nom, arg] = route();
-  if (!D.moi || !P.profils[D.moi]) nom = 'choix';
+  const pourCoach = ['coach', 'suivi', 'reglerprofil', 'reglerexos', 'reglerexo'].includes(nom);
+  if (!pourCoach && (!D.moi || !P.profils[D.moi])) nom = 'choix';
   if (!Object.hasOwn(ecrans, nom)) nom = 'accueil';
   if ((nom === 'seance' || nom === 'fin') && !D.encours) nom = 'accueil';
   const cle = nom + (arg || ''), change = cle !== courant;
@@ -140,7 +144,7 @@ function afficher(garderPosition) {
     vue.innerHTML = ecrans[nom](arg);
     const o = [['accueil', 'Accueil', I.maison], ['exercices', 'Exercices', I.halt], ['historique', 'Historique', I.hist]];
     onglets.innerHTML = o.map(([k, t, d]) => `<a href="#${k}" ${k === nom ? 'aria-current="page"' : ''}>${ico(d)}${t}</a>`).join('');
-    onglets.hidden = nom === 'choix' || nom === 'seance' || nom === 'fin';
+    onglets.hidden = pourCoach || nom === 'choix' || nom === 'seance' || nom === 'fin';
     scrollTo(0, y); courant = cle; document.title = ($('h1')?.textContent || 'Muscu');
     dessinerRepos(); veille();
   };
@@ -197,14 +201,14 @@ async function envoyer(texte) {
   catch (e) { dialogue.innerHTML = `<h2>Copie ton bilan</h2><textarea readonly rows="9">${esc(texte)}</textarea><button class="btn" data-i="0">Fermer</button>`; dialogue.onclick = ev => { if (ev.target.closest('[data-i]')) dialogue.close(); }; dialogue.showModal(); $('textarea', dialogue).select(); }
 }
 async function sauver() {
-  const f = new File([JSON.stringify(D)], `muscu-${D.moi}.json`, { type: 'application/json' });
+  const f = new File([JSON.stringify({ moi: D.moi, seances: D.seances, reglages: D.reglages })], `muscu-${D.moi}.json`, { type: 'application/json' });
   if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); dire('Sauvegarde téléchargée.');
 }
 async function restaurer(f) {
   try {
     const x = JSON.parse(await f.text()); if (!valide(x) || !P.profils[x.moi]) throw 0;
-    demander('Remplacer les notes de ce téléphone ?', `La sauvegarde de ${P.profils[x.moi].nom} contient ${pluriel(x.seances.length, 'séance')}.`, [{ nom: 'Remplacer', faire: () => { D = { moi: x.moi, seances: x.seances, encours: null, reglages: x.reglages || {} }; garder(); afficher(); dire('Notes restaurées.'); } }, { nom: 'Annuler', style: 'nu' }]);
+    demander('Remplacer les notes de ce téléphone ?', `La sauvegarde de ${P.profils[x.moi].nom} contient ${pluriel(x.seances.length, 'séance')}.`, [{ nom: 'Remplacer', faire: () => { D = { ...D, moi: x.moi, seances: x.seances, encours: null, reglages: x.reglages || {} }; garder(); afficher(); dire('Notes restaurées.'); } }, { nom: 'Annuler', style: 'nu' }]);
   } catch (e) { dire('Ce fichier n’est pas une sauvegarde valide.'); }
 }
 
@@ -253,10 +257,10 @@ const actions = {
     const e = D.encours; if (!e) return;
     D.seances.push({ id: e.id, qui: e.qui, seance: e.seance, date: e.date, sets: setsFaits(e), senti: e.senti, ressenti: e.ressenti || '', cardio: !!e.cardio, note: (e.note || '').trim() });
     D.encours = null; if (!garder()) { D.seances.pop(); D.encours = e; return; }
-    pile = 0; location.replace('#historique'); dire('Séance enregistrée. Repose-toi au moins un jour avant la prochaine.');
+    pile = 0; location.replace('#historique'); dire('Séance enregistrée. Repose-toi au moins un jour avant la prochaine.'); synchroniser();
   },
   bilan: b => { const s = b.dataset.id === 'encours' ? { ...D.encours, sets: setsFaits(D.encours) } : D.seances.find(q => q.id === b.dataset.id); if (s) envoyer(texteBilan(s)); },
-  supprimer: b => demander('Supprimer cette séance ?', 'Elle disparaîtra de ton historique.', [{ nom: 'Garder' }, { nom: 'Supprimer', style: 'danger', faire: () => { D.seances = D.seances.filter(s => s.id !== b.dataset.id); garder(); afficher(true); } }]),
+  supprimer: b => demander('Supprimer cette séance ?', partageActif() ? 'Elle disparaîtra de ton historique et du suivi de Thomas.' : 'Elle disparaîtra de ton historique.', [{ nom: 'Garder' }, { nom: 'Supprimer', style: 'danger', faire: () => { const s = D.seances.find(q => q.id === b.dataset.id); if (s?.envoye) D.aSupprimer.push(s.id); D.seances = D.seances.filter(q => q !== s); garder(); afficher(true); synchroniser(); } }]),
   passer: () => { if (D.encours) { D.encours.reposFin = null; garder(); } dessinerRepos(); },
   plus: () => { D.encours.reposFin += 15000; garder(); dessinerRepos(); },
   moins: () => { D.encours.reposFin = Math.max(Date.now(), D.encours.reposFin - 15000); garder(); dessinerRepos(); },
@@ -281,15 +285,3 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => { if (e.target.id === 'fichier' && e.target.files[0]) { restaurer(e.target.files[0]); e.target.value = ''; } });
 document.addEventListener('focusin', e => { if (e.target.matches('.serie input')) e.target.select(); });
-
-/* ---------- démarrage ---------- */
-(async () => {
-  lire();
-  try { const r = await fetch('programme.json', { cache: 'no-cache' }); if (!r.ok) throw 0; P = await r.json(); }
-  catch (e) { vue.innerHTML = '<div class="corps"><section class="carte"><h2>Le programme ne se charge pas</h2><p>Vérifie ta connexion, puis réessaie.</p><button class="btn" onclick="location.reload()">Réessayer</button></section></div>'; return; }
-  try { const r = await fetch('videos.json', { cache: 'no-cache' }); if (r.ok) videos = await r.json(); } catch (e) { /* les consignes restent lisibles sans vidéo */ }
-  if (D.encours && !(P.profils[D.encours.qui] && D.encours.qui === D.moi)) D.encours = null;
-  afficher();
-  navigator.storage?.persist?.().catch(() => {});
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-})();
