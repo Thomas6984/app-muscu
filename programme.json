@@ -33,13 +33,13 @@
       "mouvement": "Plie les genoux pour descendre le boudin, puis remonte lentement.",
       "eviter": "Laisser la charge remonter d’un coup."
     },
-    "elevations": {
+    "elevations-halteres": {
       "nom": "Élévations latérales",
       "zone": "Épaules",
       "ressentir": "Les côtés des épaules.",
-      "reglage": "Épaules alignées avec l’axe de la machine, bras contre les coussins.",
-      "mouvement": "Monte les coudes sur les côtés jusqu’à hauteur d’épaules, puis redescends lentement.",
-      "eviter": "Hausser les épaules vers les oreilles."
+      "reglage": "Debout, pieds largeur des hanches, un haltère léger dans chaque main. Note le poids d’un seul haltère.",
+      "mouvement": "Monte les bras sur les côtés jusqu’à hauteur d’épaules, coudes un peu pliés, puis redescends lentement.",
+      "eviter": "Balancer le buste ou hausser les épaules vers les oreilles."
     },
     "triceps": {
       "nom": "Triceps à la poulie",
@@ -65,13 +65,13 @@
       "mouvement": "Tire la poignée vers le ventre en serrant les omoplates, puis reviens lentement.",
       "eviter": "Se pencher en arrière pour tirer."
     },
-    "incline-halteres": {
-      "nom": "Développé incliné haltères",
+    "incline-barre": {
+      "nom": "Développé incliné barre",
       "zone": "Haut de la poitrine",
       "ressentir": "Le haut de la poitrine.",
-      "reglage": "Dossier du banc à environ 30 degrés, dos et tête contre le banc, pieds à plat. Installe-toi avec les haltères posés sur les cuisses. Note le poids d’un seul haltère.",
-      "mouvement": "Pousse les haltères au-dessus du haut de la poitrine, puis redescends lentement.",
-      "eviter": "Creuser le dos ou laisser tomber les bras en bas."
+      "reglage": "Banc avec supports de barre, dossier à environ 30 degrés. Yeux sous la barre, dos et tête contre le banc, pieds à plat. Compte le poids de la barre dans les kilos.",
+      "mouvement": "Descends la barre lentement vers le haut de la poitrine, puis pousse-la au-dessus de toi.",
+      "eviter": "T’entraîner sans quelqu’un derrière le banc, ou creuser le dos."
     },
     "extension": {
       "nom": "Extension des jambes",
@@ -118,13 +118,13 @@
           "tirage-vertical",
           "pec-deck",
           "leg-curl",
-          "elevations",
+          "elevations-halteres",
           "triceps"
         ],
         "B": [
           "hip-thrust",
           "tirage-horizontal",
-          "incline-halteres",
+          "incline-barre",
           "extension",
           "crunch",
           "curl-pupitre"
@@ -144,13 +144,13 @@
           "tirage-vertical",
           "pec-deck",
           "leg-curl",
-          "elevations",
+          "elevations-halteres",
           "triceps"
         ],
         "B": [
           "hip-thrust",
           "tirage-horizontal",
-          "incline-halteres",
+          "incline-barre",
           "extension",
           "curl-pupitre"
         ]
