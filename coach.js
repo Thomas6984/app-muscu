@@ -125,7 +125,7 @@ Object.assign(ecrans, {
   reglerprofil(k) {
     const p = B().profils[k]; if (!p || !acces()) return ecrans.coach();
     const b = `profils.${k}.`;
-    return haut('Programme de ' + p.nom, { retour: 'coach' }) + `<div class="corps avecbarre"><section class="carte"><h2>Ton mot</h2>${champ(b + 'mot.titre', 'Titre', p.mot.titre)}${champ(b + 'mot.texte', 'Message', p.mot.texte, { long: 1 })}</section><section class="carte"><h2>${p.actif ? 'Séances ouvertes' : 'Séances fermées'}</h2><p class="gris">${p.actif ? 'Elle peut commencer ses séances.' : 'Elle voit les fiches, mais ne peut pas commencer de séance.'}</p><button class="btn clair" data-a="ouvrir" data-k="${k}">${p.actif ? 'Fermer ses séances' : 'Ouvrir ses séances'}</button></section>${p.actif ? `<section class="carte"><h2>Objectifs</h2><div class="deux">${champ(b + 'series', 'Séries', p.series, { num: 1 })}${champ(b + 'repos', 'Repos (secondes)', p.repos, { num: 1 })}${champ(b + 'repsMin', 'Répétitions, minimum', p.repsMin, { num: 1 })}${champ(b + 'repsMax', 'Répétitions, maximum', p.repsMax, { num: 1 })}</div>${champ(b + 'echauffement', 'Échauffement', p.echauffement)}${champ(b + 'cardio', 'Fin de séance', p.cardio)}</section>` : ''}${Object.entries(p.seances).map(([l, L]) => `<section class="carte"><h2>Séance ${l}</h2><div class="ordre">${L.map((id, i) => `<div><span>${esc(B().exercices[id]?.nom)}</span><button class="rond" data-a="bouger" data-k="${k}" data-l="${l}" data-n="${i}" data-s="-1" ${i ? '' : 'disabled'} aria-label="Monter ${esc(B().exercices[id]?.nom)}">${ico('M6 15l6-6 6 6')}</button><button class="rond" data-a="bouger" data-k="${k}" data-l="${l}" data-n="${i}" data-s="1" ${i < L.length - 1 ? '' : 'disabled'} aria-label="Descendre ${esc(B().exercices[id]?.nom)}">${ico('M6 9l6 6 6-6')}</button><button class="rond rouge" data-a="retirer" data-k="${k}" data-l="${l}" data-n="${i}" aria-label="Retirer ${esc(B().exercices[id]?.nom)}">${ico('M6 6l12 12M18 6L6 18')}</button></div>`).join('')}</div><button class="btn clair" data-a="ajouter" data-k="${k}" data-l="${l}">Ajouter un exercice</button></section>`).join('')}</div>${barrePublier()}`;
+    return haut('Programme de ' + p.nom, { retour: 'coach' }) + `<div class="corps avecbarre"><section class="carte"><h2>Ton mot</h2>${champ(b + 'mot.titre', 'Titre', p.mot.titre)}${champ(b + 'mot.texte', 'Message', p.mot.texte, { long: 1 })}</section><section class="carte"><h2>${p.actif ? 'Séances ouvertes' : 'Séances fermées'}</h2><p class="gris">${p.actif ? 'Elle peut commencer ses séances.' : 'Elle voit les fiches, mais ne peut pas commencer de séance.'}</p><button class="btn clair" data-a="ouvrir" data-k="${k}">${p.actif ? 'Fermer ses séances' : 'Ouvrir ses séances'}</button></section>${p.actif ? `<section class="carte"><h2>Objectifs</h2><div class="deux">${champ(b + 'series', 'Séries', p.series, { num: 1 })}${champ(b + 'repos', 'Repos (secondes)', p.repos, { num: 1 })}${champ(b + 'repsMin', 'Répétitions, minimum', p.repsMin, { num: 1 })}${champ(b + 'repsMax', 'Répétitions, maximum', p.repsMax, { num: 1 })}</div>${champ(b + 'echauffement', 'Échauffement', p.echauffement)}${champ(b + 'cardio', 'Fin de séance', p.cardio)}</section>` : ''}${Object.entries(p.seances).map(([l, L]) => `<section class="carte"><h2>Séance ${l}</h2><div class="ordre" data-k="${k}" data-l="${l}">${L.map((id, i) => `<div><button class="poignee" data-n="${i}" aria-label="Déplacer ${esc(B().exercices[id]?.nom)}, position ${i + 1} sur ${L.length}. Flèches haut et bas au clavier.">${ico('M5 8h14M5 12h14M5 16h14')}</button><span>${esc(B().exercices[id]?.nom)}</span><button class="rond rouge" data-a="retirer" data-k="${k}" data-l="${l}" data-n="${i}" aria-label="Retirer ${esc(B().exercices[id]?.nom)}">${ico('M6 6l12 12M18 6L6 18')}</button></div>`).join('')}</div><button class="btn clair" data-a="ajouter" data-k="${k}" data-l="${l}">Ajouter un exercice</button></section>`).join('')}</div>${barrePublier()}`;
   },
   reglerexos() {
     if (!acces()) return ecrans.coach();
@@ -226,7 +226,6 @@ Object.assign(actions, {
     if (p.actif) { modifier(q => { q.profils[k].actif = false; }); return afficher(true); }
     demander('Ouvrir ses séances ?', 'Confirme qu’elle a un avis médical favorable pour s’entraîner, puis règle ses objectifs en suivant les limites données.', [{ nom: 'Je confirme, ouvrir', faire: () => { modifier(q => { q.profils[k].actif = true; }); afficher(true); } }, { nom: 'Pas encore', style: 'nu' }]);
   },
-  bouger: b => { const { k, l, n, s } = b.dataset; modifier(q => { const L = q.profils[k].seances[l], i = +n, j = i + +s; [L[i], L[j]] = [L[j], L[i]]; }); afficher(true); },
   retirer: b => { const { k, l, n } = b.dataset; modifier(q => { q.profils[k].seances[l].splice(+n, 1); }); afficher(true); },
   ajouter: b => {
     const { k, l } = b.dataset, deja = B().profils[k].seances[l], L = Object.entries(B().exercices).filter(([id]) => !deja.includes(id));
@@ -237,6 +236,36 @@ Object.assign(actions, {
 document.addEventListener('input', e => {
   const c = e.target.dataset.b; if (!c) return;
   modifier(q => { const t = c.split('.'), f = t.pop(); t.reduce((o, x) => o[x], q)[f] = e.target.dataset.num ? (nombre(e.target.value) ?? '') : e.target.value.trim(); });
+});
+
+/* ---------- déplacer un exercice en le glissant ---------- */
+function deplacer(zone, de, vers) {
+  const { k, l } = zone.dataset; if (de === vers) return;
+  modifier(q => { const L = q.profils[k].seances[l]; L.splice(vers, 0, ...L.splice(de, 1)); }); afficher(true);
+}
+let glisse = null;
+document.addEventListener('pointerdown', e => {
+  const p = e.target.closest('.poignee'); if (!p || !e.isPrimary || glisse) return;
+  const zone = p.closest('.ordre'), rangs = [...zone.children]; e.preventDefault();
+  glisse = { p, zone, rangs, de: +p.dataset.n, vers: +p.dataset.n, y: e.clientY, h: rangs[0].offsetHeight };
+  p.setPointerCapture(e.pointerId); rangs[glisse.de].classList.add('leve'); zone.classList.add('glisse');
+});
+document.addEventListener('pointermove', e => {
+  if (!glisse || !e.isPrimary) return;
+  const { rangs, de, y, h } = glisse, max = rangs.length - 1, d = Math.max(-de * h - 12, Math.min((max - de) * h + 12, e.clientY - y));
+  const v = Math.max(0, Math.min(max, de + Math.round(d / h)));
+  rangs[de].style.transform = `translateY(${d}px)`;
+  if (v !== glisse.vers) vibrer(6);
+  glisse.vers = v;
+  rangs.forEach((r, i) => { if (i !== de) r.style.transform = i > de && i <= v ? `translateY(${-h}px)` : i < de && i >= v ? `translateY(${h}px)` : ''; });
+});
+const poser = e => { if (!glisse || !e.isPrimary) return; const g = glisse; glisse = null; g.zone.classList.remove('glisse'); g.rangs.forEach(r => { r.style.transform = ''; r.classList.remove('leve'); }); if (e.type === 'pointerup') deplacer(g.zone, g.de, g.vers); };
+document.addEventListener('pointerup', poser); document.addEventListener('pointercancel', poser);
+document.addEventListener('keydown', e => {
+  const p = e.target.closest?.('.poignee'), s = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!p || !s) return;
+  e.preventDefault(); const zone = p.closest('.ordre'), de = +p.dataset.n, v = de + s, { k, l } = zone.dataset;
+  if (v < 0 || v >= zone.children.length) return;
+  deplacer(zone, de, v); $(`.ordre[data-k="${k}"][data-l="${l}"] .poignee[data-n="${v}"]`)?.focus();
 });
 
 /* ---------- démarrage ---------- */
