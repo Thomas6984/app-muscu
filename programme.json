@@ -7,7 +7,8 @@
       "ressentir": "L’avant des cuisses et les fessiers.",
       "reglage": "Pieds au milieu du plateau, largeur des épaules. Bas du dos collé au dossier.",
       "mouvement": "Descends lentement, puis pousse avec tout le pied.",
-      "eviter": "Tendre les genoux d’un coup ou décoller les talons."
+      "eviter": "Tendre les genoux d’un coup ou décoller les talons.",
+      "groupe": "Quadriceps"
     },
     "tirage-vertical": {
       "nom": "Tirage vertical",
@@ -15,7 +16,8 @@
       "ressentir": "Les côtés du dos, sous les bras.",
       "reglage": "Cuisses calées sous les boudins, mains un peu plus larges que les épaules.",
       "mouvement": "Amène la barre vers le haut de la poitrine en tirant les coudes vers le bas, puis remonte lentement.",
-      "eviter": "Tirer derrière la nuque ou se balancer."
+      "eviter": "Tirer derrière la nuque ou se balancer.",
+      "groupe": "Dos"
     },
     "pec-deck": {
       "nom": "Pec deck",
@@ -23,7 +25,8 @@
       "ressentir": "La poitrine.",
       "reglage": "Poignées à hauteur de poitrine, dos contre le dossier. Règle la butée pour que tes mains ne partent pas loin derrière toi.",
       "mouvement": "Rapproche les mains devant toi, coudes légèrement fléchis, puis ouvre lentement.",
-      "eviter": "Ouvrir trop loin ou décoller le dos."
+      "eviter": "Ouvrir trop loin ou décoller le dos.",
+      "groupe": "Pectoraux"
     },
     "leg-curl": {
       "nom": "Leg curl assis",
@@ -31,7 +34,8 @@
       "ressentir": "L’arrière des cuisses.",
       "reglage": "Genoux alignés avec l’axe de la machine, boudin juste au-dessus des talons.",
       "mouvement": "Plie les genoux pour descendre le boudin, puis remonte lentement.",
-      "eviter": "Laisser la charge remonter d’un coup."
+      "eviter": "Laisser la charge remonter d’un coup.",
+      "groupe": "Ischios"
     },
     "elevations-halteres": {
       "nom": "Élévations latérales",
@@ -39,7 +43,8 @@
       "ressentir": "Les côtés des épaules.",
       "reglage": "Debout, pieds largeur des hanches, un haltère léger dans chaque main. Note le poids d’un seul haltère.",
       "mouvement": "Monte les bras sur les côtés jusqu’à hauteur d’épaules, coudes un peu pliés, puis redescends lentement.",
-      "eviter": "Balancer le buste ou hausser les épaules vers les oreilles."
+      "eviter": "Balancer le buste ou hausser les épaules vers les oreilles.",
+      "groupe": "Épaules"
     },
     "triceps": {
       "nom": "Triceps à la poulie",
@@ -47,7 +52,8 @@
       "ressentir": "L’arrière des bras.",
       "reglage": "Poulie en haut, coudes près du corps.",
       "mouvement": "Tends les bras vers le bas, puis remonte lentement sans bouger les coudes.",
-      "eviter": "Écarter les coudes ou pousser avec le dos."
+      "eviter": "Écarter les coudes ou pousser avec le dos.",
+      "groupe": "Triceps"
     },
     "hip-thrust": {
       "nom": "Hip thrust à la machine",
@@ -55,7 +61,8 @@
       "ressentir": "Les fessiers.",
       "reglage": "Coussin sur le bassin, pieds à plat, largeur des hanches.",
       "mouvement": "Monte le bassin en serrant les fessiers, puis redescends lentement.",
-      "eviter": "Cambrer le bas du dos en haut du mouvement."
+      "eviter": "Cambrer le bas du dos en haut du mouvement.",
+      "groupe": "Fessiers"
     },
     "tirage-horizontal": {
       "nom": "Tirage horizontal assis",
@@ -63,7 +70,8 @@
       "ressentir": "Le milieu du dos, entre les omoplates.",
       "reglage": "Pieds calés, dos droit, bras tendus au départ.",
       "mouvement": "Tire la poignée vers le ventre en serrant les omoplates, puis reviens lentement.",
-      "eviter": "Se pencher en arrière pour tirer."
+      "eviter": "Se pencher en arrière pour tirer.",
+      "groupe": "Dos"
     },
     "incline-machine": {
       "nom": "Développé incliné machine",
@@ -71,7 +79,8 @@
       "ressentir": "Le haut de la poitrine.",
       "reglage": "Siège réglé pour que les poignées arrivent en haut de la poitrine. Dos et tête contre le dossier, pieds à plat. Compte tous les disques, des deux côtés.",
       "mouvement": "Pousse les poignées vers le haut, sans bloquer les coudes, puis reviens lentement.",
-      "eviter": "Décoller le dos du dossier ou monter les épaules vers les oreilles."
+      "eviter": "Décoller le dos du dossier ou monter les épaules vers les oreilles.",
+      "groupe": "Pectoraux"
     },
     "extension": {
       "nom": "Extension des jambes",
@@ -79,7 +88,8 @@
       "ressentir": "L’avant des cuisses.",
       "reglage": "Genoux alignés avec l’axe de la machine, boudin juste au-dessus des chevilles.",
       "mouvement": "Tends les jambes sans à-coup, puis redescends lentement.",
-      "eviter": "Lancer la charge avec de l’élan."
+      "eviter": "Lancer la charge avec de l’élan.",
+      "groupe": "Quadriceps"
     },
     "crunch": {
       "nom": "Crunch à la machine",
@@ -87,7 +97,8 @@
       "ressentir": "Les abdos.",
       "reglage": "Charge légère au début. Règle le siège pour que tes pieds soient bien calés.",
       "mouvement": "Enroule le buste avec les abdos, puis reviens lentement.",
-      "eviter": "Tirer avec les bras."
+      "eviter": "Tirer avec les bras.",
+      "groupe": "Abdos"
     },
     "pupitre-machine": {
       "nom": "Curl pupitre machine",
@@ -95,7 +106,8 @@
       "ressentir": "L’avant des bras, au-dessus du coude.",
       "reglage": "Siège réglé pour que l’arrière des bras repose à plat sur le pupitre, coudes face à l’axe de la machine.",
       "mouvement": "Plie les bras pour monter la poignée, puis redescends lentement.",
-      "eviter": "Décoller les bras du pupitre ou tendre les coudes d’un coup en bas."
+      "eviter": "Décoller les bras du pupitre ou tendre les coudes d’un coup en bas.",
+      "groupe": "Biceps"
     },
     "rameur": {
       "type": "cardio",

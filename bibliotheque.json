@@ -1,0 +1,677 @@
+{
+ "hip-thrust-barre": {
+  "groupe": "Fessiers",
+  "nom": "Hip thrust à la barre",
+  "zone": "Fessiers",
+  "ressentir": "Fessiers.",
+  "reglage": "Haut du dos sur le banc, barre protégée sur le pli des hanches, tibias verticaux en haut.",
+  "mouvement": "Pousse dans les talons pour monter le bassin, serre les fessiers, puis redescends lentement.",
+  "eviter": "Cambrer le bas du dos en haut."
+ },
+ "hip-thrust-smith": {
+  "groupe": "Fessiers",
+  "nom": "Hip thrust à la barre guidée",
+  "zone": "Fessiers",
+  "ressentir": "Fessiers.",
+  "reglage": "Haut du dos sur le banc, barre protégée sur le pli des hanches.",
+  "mouvement": "Monte le bassin en poussant dans les talons, puis redescends lentement.",
+  "eviter": "Cambrer le bas du dos ou oublier les crochets de sécurité."
+ },
+ "fentes-bulgares": {
+  "groupe": "Fessiers",
+  "nom": "Fentes bulgares",
+  "zone": "Fessiers, cuisses",
+  "ressentir": "Fessiers, cuisses.",
+  "reglage": "Pied arrière sur le banc, pied avant assez loin devant. Note le poids d’un seul haltère.",
+  "mouvement": "Descends droit, buste légèrement penché, puis pousse dans le talon avant.",
+  "eviter": "Laisser le genou avant rentrer vers l’intérieur."
+ },
+ "fentes-marchees": {
+  "groupe": "Fessiers",
+  "nom": "Fentes marchées",
+  "zone": "Fessiers, cuisses",
+  "ressentir": "Fessiers, cuisses.",
+  "reglage": "Dos droit. Ajoute deux haltères quand le mouvement est stable, et note le poids d’un seul.",
+  "mouvement": "Fais un grand pas, descends le genou arrière près du sol, puis enchaîne.",
+  "eviter": "Faire des pas trop courts ou perdre l’équilibre par vitesse."
+ },
+ "fentes-arriere": {
+  "groupe": "Fessiers",
+  "nom": "Fentes arrière",
+  "zone": "Fessiers, cuisses",
+  "ressentir": "Fessiers, cuisses.",
+  "reglage": "Pieds largeur des hanches, buste droit.",
+  "mouvement": "Recule un pied, descends, puis pousse dans le talon avant pour revenir.",
+  "eviter": "Pousser surtout avec la jambe arrière."
+ },
+ "montee-banc": {
+  "groupe": "Fessiers",
+  "nom": "Montées sur banc",
+  "zone": "Fessiers, cuisses",
+  "ressentir": "Fessiers, cuisses.",
+  "reglage": "Banc stable, à hauteur de genou au maximum.",
+  "mouvement": "Pose tout le pied, monte en poussant dans le talon, redescends en contrôlant.",
+  "eviter": "S’élancer avec la jambe du bas."
+ },
+ "kickback-poulie": {
+  "groupe": "Fessiers",
+  "nom": "Kickback à la poulie",
+  "zone": "Fessiers",
+  "ressentir": "Fessiers.",
+  "reglage": "Sangle à la cheville, mains sur la machine, buste un peu penché.",
+  "mouvement": "Tends la jambe vers l’arrière, serre le fessier, puis reviens lentement.",
+  "eviter": "Creuser le dos pour monter plus haut."
+ },
+ "pull-through": {
+  "groupe": "Fessiers",
+  "nom": "Pull through à la poulie",
+  "zone": "Fessiers, ischios",
+  "ressentir": "Fessiers, ischios.",
+  "reglage": "Dos à la poulie basse, corde entre les jambes, genoux un peu pliés.",
+  "mouvement": "Recule les hanches, puis redresse-toi en serrant les fessiers.",
+  "eviter": "Arrondir le dos ou tirer avec les bras."
+ },
+ "abduction": {
+  "groupe": "Fessiers",
+  "nom": "Abduction à la machine",
+  "zone": "Côtés des fessiers",
+  "ressentir": "Côtés des fessiers.",
+  "reglage": "Dos contre le dossier, coussins à l’extérieur des genoux.",
+  "mouvement": "Écarte les genoux, marque un court arrêt, puis reviens lentement.",
+  "eviter": "Laisser la charge refermer les jambes d’un coup."
+ },
+ "squat": {
+  "groupe": "Quadriceps",
+  "nom": "Squat à la barre",
+  "zone": "Cuisses, fessiers",
+  "ressentir": "Cuisses, fessiers.",
+  "reglage": "Dans une cage, barres de sécurité réglées. Barre sur le haut du dos, pieds un peu plus larges que les hanches.",
+  "mouvement": "Descends en gardant le dos droit et les talons au sol, puis pousse.",
+  "eviter": "Arrondir le dos ou laisser les genoux rentrer."
+ },
+ "squat-smith": {
+  "groupe": "Quadriceps",
+  "nom": "Squat à la barre guidée",
+  "zone": "Cuisses, fessiers",
+  "ressentir": "Cuisses, fessiers.",
+  "reglage": "Barre sur le haut du dos, pieds un peu en avant, butées réglées.",
+  "mouvement": "Descends lentement, puis pousse dans tout le pied.",
+  "eviter": "Décoller les talons."
+ },
+ "hack-squat": {
+  "groupe": "Quadriceps",
+  "nom": "Hack squat",
+  "zone": "Cuisses, fessiers",
+  "ressentir": "Cuisses, fessiers.",
+  "reglage": "Dos et épaules bien calés, pieds au milieu du plateau.",
+  "mouvement": "Descends lentement, puis pousse sans verrouiller les genoux.",
+  "eviter": "Décoller le bas du dos du dossier."
+ },
+ "goblet-squat": {
+  "groupe": "Quadriceps",
+  "nom": "Goblet squat",
+  "zone": "Cuisses, fessiers",
+  "ressentir": "Cuisses, fessiers.",
+  "reglage": "Poids tenu contre la poitrine, pieds un peu plus larges que les hanches.",
+  "mouvement": "Descends entre les hanches, buste droit, puis remonte.",
+  "eviter": "Laisser le poids tirer le buste vers l’avant."
+ },
+ "front-squat": {
+  "groupe": "Quadriceps",
+  "nom": "Front squat",
+  "zone": "Avant des cuisses",
+  "ressentir": "Avant des cuisses.",
+  "reglage": "Dans une cage, barre sur l’avant des épaules, coudes hauts.",
+  "mouvement": "Descends buste droit, puis pousse en gardant les coudes hauts.",
+  "eviter": "Laisser tomber les coudes."
+ },
+ "presse-horizontale": {
+  "groupe": "Quadriceps",
+  "nom": "Presse à cuisses horizontale",
+  "zone": "Cuisses, fessiers",
+  "ressentir": "Cuisses, fessiers.",
+  "reglage": "Dos à plat contre le dossier, pieds au milieu du plateau.",
+  "mouvement": "Pousse sans verrouiller les genoux, puis reviens lentement.",
+  "eviter": "Décoller le bassin en fin de descente."
+ },
+ "presse-pieds-hauts": {
+  "groupe": "Quadriceps",
+  "nom": "Presse à cuisses, pieds hauts",
+  "zone": "Fessiers, ischios",
+  "ressentir": "Fessiers, ischios.",
+  "reglage": "Pieds en haut du plateau, largeur des hanches.",
+  "mouvement": "Descends lentement, puis pousse dans les talons.",
+  "eviter": "Décoller le bassin du siège."
+ },
+ "rdl-barre": {
+  "groupe": "Ischios",
+  "nom": "RDL à la barre",
+  "zone": "Ischios, fessiers",
+  "ressentir": "Ischios, fessiers.",
+  "reglage": "Pieds largeur des hanches, genoux un peu pliés, barre contre les cuisses.",
+  "mouvement": "Recule les hanches, descends la barre le long des jambes, puis redresse-toi.",
+  "eviter": "Arrondir le dos ou descendre plus bas que ta souplesse."
+ },
+ "rdl-halteres": {
+  "groupe": "Ischios",
+  "nom": "RDL aux haltères",
+  "zone": "Ischios, fessiers",
+  "ressentir": "Ischios, fessiers.",
+  "reglage": "Un haltère dans chaque main, genoux un peu pliés. Note le poids d’un seul haltère.",
+  "mouvement": "Recule les hanches en gardant le dos droit, puis redresse-toi.",
+  "eviter": "Arrondir le dos."
+ },
+ "leg-curl-allonge": {
+  "groupe": "Ischios",
+  "nom": "Leg curl allongé",
+  "zone": "Arrière des cuisses",
+  "ressentir": "Arrière des cuisses.",
+  "reglage": "Genoux alignés avec l’axe de la machine, coussin au-dessus des talons.",
+  "mouvement": "Ramène les talons vers les fessiers, puis redescends lentement.",
+  "eviter": "Décoller le bassin du banc."
+ },
+ "souleve-terre": {
+  "groupe": "Ischios",
+  "nom": "Soulevé de terre",
+  "zone": "Ischios, fessiers, dos",
+  "ressentir": "Ischios, fessiers, dos.",
+  "reglage": "Barre au-dessus du milieu du pied, dos droit, épaules au-dessus de la barre.",
+  "mouvement": "Pousse dans le sol et garde la barre contre toi jusqu’en haut.",
+  "eviter": "Arrondir le dos ou tirer d’un coup sec."
+ },
+ "souleve-sumo": {
+  "groupe": "Ischios",
+  "nom": "Soulevé de terre sumo",
+  "zone": "Fessiers, cuisses, dos",
+  "ressentir": "Fessiers, cuisses, dos.",
+  "reglage": "Pieds écartés, pointes ouvertes, mains entre les jambes.",
+  "mouvement": "Pousse les genoux vers l’extérieur et monte, barre près du corps.",
+  "eviter": "Laisser les hanches monter avant les épaules."
+ },
+ "good-morning": {
+  "groupe": "Ischios",
+  "nom": "Good morning",
+  "zone": "Ischios, lombaires",
+  "ressentir": "Ischios, lombaires.",
+  "reglage": "Barre légère sur le haut du dos, genoux un peu pliés.",
+  "mouvement": "Recule les hanches et penche le buste, dos droit, puis remonte.",
+  "eviter": "Charger lourd ou arrondir le dos."
+ },
+ "adduction": {
+  "groupe": "Adducteurs",
+  "nom": "Adduction à la machine",
+  "zone": "Intérieur des cuisses",
+  "ressentir": "Intérieur des cuisses.",
+  "reglage": "Dos contre le dossier, coussins à l’intérieur des genoux, écart confortable.",
+  "mouvement": "Serre les jambes, marque un court arrêt, puis ouvre lentement.",
+  "eviter": "Régler un écart trop grand."
+ },
+ "squat-sumo-haltere": {
+  "groupe": "Adducteurs",
+  "nom": "Squat sumo haltère",
+  "zone": "Intérieur des cuisses, fessiers",
+  "ressentir": "Intérieur des cuisses, fessiers.",
+  "reglage": "Pieds écartés, pointes ouvertes, haltère entre les jambes.",
+  "mouvement": "Descends les genoux dans l’axe des pieds, puis remonte.",
+  "eviter": "Laisser les genoux rentrer."
+ },
+ "mollets-debout": {
+  "groupe": "Mollets",
+  "nom": "Mollets debout à la machine",
+  "zone": "Mollets",
+  "ressentir": "Mollets.",
+  "reglage": "Avant du pied sur la marche, épaules sous les coussins.",
+  "mouvement": "Monte le plus haut possible, puis descends lentement les talons.",
+  "eviter": "Rebondir en bas."
+ },
+ "mollets-assis": {
+  "groupe": "Mollets",
+  "nom": "Mollets assis",
+  "zone": "Mollets",
+  "ressentir": "Mollets.",
+  "reglage": "Coussin sur le bas des cuisses, avant du pied sur la marche.",
+  "mouvement": "Monte les talons, marque un arrêt, puis descends lentement.",
+  "eviter": "Faire de petites répétitions rapides."
+ },
+ "mollets-smith": {
+  "groupe": "Mollets",
+  "nom": "Mollets à la barre guidée",
+  "zone": "Mollets",
+  "ressentir": "Mollets.",
+  "reglage": "Avant du pied sur une marche stable, barre sur le haut du dos.",
+  "mouvement": "Monte sur la pointe des pieds, puis descends lentement.",
+  "eviter": "Plier les genoux pour s’aider."
+ },
+ "tirage-serre": {
+  "groupe": "Dos",
+  "nom": "Tirage vertical, prise serrée",
+  "zone": "Dos",
+  "ressentir": "Dos.",
+  "reglage": "Cuisses calées, buste légèrement incliné.",
+  "mouvement": "Tire la poignée vers le haut de la poitrine, coudes près du corps.",
+  "eviter": "Se balancer en arrière."
+ },
+ "tirage-supination": {
+  "groupe": "Dos",
+  "nom": "Tirage vertical, paumes vers toi",
+  "zone": "Dos, biceps",
+  "ressentir": "Dos, biceps.",
+  "reglage": "Cuisses calées, mains largeur des épaules.",
+  "mouvement": "Tire la barre vers le haut de la poitrine, puis remonte lentement.",
+  "eviter": "Tirer seulement avec les bras."
+ },
+ "tirage-horizontal-large": {
+  "groupe": "Dos",
+  "nom": "Tirage horizontal, prise large",
+  "zone": "Haut du dos",
+  "ressentir": "Haut du dos.",
+  "reglage": "Buste droit, genoux un peu pliés, prise large.",
+  "mouvement": "Tire vers le bas de la poitrine, coudes écartés, et serre les omoplates.",
+  "eviter": "Se balancer d’avant en arrière."
+ },
+ "tractions": {
+  "groupe": "Dos",
+  "nom": "Tractions",
+  "zone": "Dos, biceps",
+  "ressentir": "Dos, biceps.",
+  "reglage": "Mains un peu plus larges que les épaules.",
+  "mouvement": "Monte la poitrine vers la barre, puis redescends lentement.",
+  "eviter": "S’élancer avec les jambes."
+ },
+ "tractions-assistees": {
+  "groupe": "Dos",
+  "nom": "Tractions assistées",
+  "zone": "Dos, biceps",
+  "ressentir": "Dos, biceps.",
+  "reglage": "Genoux ou pieds sur le support. Plus le poids est lourd, plus la machine aide.",
+  "mouvement": "Monte la poitrine vers les poignées, puis redescends lentement.",
+  "eviter": "Descendre du support sans tenir les poignées."
+ },
+ "rowing-haltere": {
+  "groupe": "Dos",
+  "nom": "Rowing haltère à un bras",
+  "zone": "Dos",
+  "ressentir": "Dos.",
+  "reglage": "Une main et un genou sur le banc, dos plat.",
+  "mouvement": "Tire l’haltère vers la hanche, puis redescends lentement.",
+  "eviter": "Tourner le buste pour monter plus haut."
+ },
+ "rowing-barre": {
+  "groupe": "Dos",
+  "nom": "Rowing à la barre",
+  "zone": "Dos",
+  "ressentir": "Dos.",
+  "reglage": "Genoux un peu pliés, buste penché, dos droit.",
+  "mouvement": "Tire la barre vers le nombril, puis redescends lentement.",
+  "eviter": "Se redresser à chaque répétition."
+ },
+ "rowing-machine": {
+  "groupe": "Dos",
+  "nom": "Rowing machine, poitrine appuyée",
+  "zone": "Dos",
+  "ressentir": "Dos.",
+  "reglage": "Poitrine contre le coussin, poignées à bout de bras.",
+  "mouvement": "Tire les coudes vers l’arrière, puis reviens lentement.",
+  "eviter": "Décoller la poitrine du coussin."
+ },
+ "t-bar": {
+  "groupe": "Dos",
+  "nom": "Rowing T-bar",
+  "zone": "Dos",
+  "ressentir": "Dos.",
+  "reglage": "Genoux un peu pliés, buste penché, dos droit.",
+  "mouvement": "Tire la poignée vers le ventre, puis redescends lentement.",
+  "eviter": "Arrondir le dos."
+ },
+ "pullover-poulie": {
+  "groupe": "Dos",
+  "nom": "Pull-over à la poulie",
+  "zone": "Dos",
+  "ressentir": "Dos.",
+  "reglage": "Debout face à la poulie haute, bras presque tendus.",
+  "mouvement": "Descends la barre vers les cuisses, puis remonte lentement.",
+  "eviter": "Plier les coudes."
+ },
+ "shrugs": {
+  "groupe": "Dos",
+  "nom": "Shrugs aux haltères",
+  "zone": "Trapèzes",
+  "ressentir": "Trapèzes.",
+  "reglage": "Debout, un haltère dans chaque main. Note le poids d’un seul haltère.",
+  "mouvement": "Monte les épaules vers les oreilles, puis redescends lentement.",
+  "eviter": "Faire rouler les épaules."
+ },
+ "lombaires-machine": {
+  "groupe": "Lombaires",
+  "nom": "Extension lombaire à la machine",
+  "zone": "Bas du dos",
+  "ressentir": "Bas du dos.",
+  "reglage": "Bassin calé au fond du siège, coussin en haut du dos. Charge légère au début.",
+  "mouvement": "Redresse le buste jusqu’à avoir le dos droit, puis reviens lentement.",
+  "eviter": "Se cambrer en arrière ou donner des à-coups."
+ },
+ "lombaires-banc": {
+  "groupe": "Lombaires",
+  "nom": "Extension au banc à lombaires",
+  "zone": "Bas du dos, fessiers",
+  "ressentir": "Bas du dos, fessiers.",
+  "reglage": "Coussin juste sous le pli des hanches, chevilles calées.",
+  "mouvement": "Descends dos droit, puis remonte jusqu’à l’alignement du corps.",
+  "eviter": "Monter plus haut que l’alignement."
+ },
+ "developpe-couche": {
+  "groupe": "Pectoraux",
+  "nom": "Développé couché à la barre",
+  "zone": "Poitrine",
+  "ressentir": "Poitrine.",
+  "reglage": "Yeux sous la barre, pieds à plat, quelqu’un derrière le banc. Compte le poids de la barre.",
+  "mouvement": "Descends la barre vers le bas de la poitrine, puis pousse.",
+  "eviter": "S’entraîner lourd sans pareur ou décoller les fessiers."
+ },
+ "developpe-couche-halteres": {
+  "groupe": "Pectoraux",
+  "nom": "Développé couché aux haltères",
+  "zone": "Poitrine",
+  "ressentir": "Poitrine.",
+  "reglage": "Dos et pieds bien calés. Note le poids d’un seul haltère.",
+  "mouvement": "Descends les haltères sur les côtés de la poitrine, puis pousse.",
+  "eviter": "Descendre trop vite."
+ },
+ "developpe-machine": {
+  "groupe": "Pectoraux",
+  "nom": "Développé assis à la machine",
+  "zone": "Poitrine",
+  "ressentir": "Poitrine.",
+  "reglage": "Poignées à hauteur du milieu de la poitrine, dos contre le dossier.",
+  "mouvement": "Pousse sans bloquer les coudes, puis reviens lentement.",
+  "eviter": "Monter les épaules vers les oreilles."
+ },
+ "developpe-smith": {
+  "groupe": "Pectoraux",
+  "nom": "Développé couché à la barre guidée",
+  "zone": "Poitrine",
+  "ressentir": "Poitrine.",
+  "reglage": "Barre au-dessus du milieu de la poitrine, butées réglées.",
+  "mouvement": "Descends lentement, puis pousse.",
+  "eviter": "Oublier de régler les butées."
+ },
+ "incline-barre": {
+  "groupe": "Pectoraux",
+  "nom": "Développé incliné barre",
+  "zone": "Haut de la poitrine",
+  "ressentir": "Haut de la poitrine.",
+  "reglage": "Dossier à environ 30 degrés, quelqu’un derrière le banc. Compte le poids de la barre.",
+  "mouvement": "Descends la barre vers le haut de la poitrine, puis pousse.",
+  "eviter": "Creuser le dos ou s’entraîner lourd sans pareur."
+ },
+ "incline-halteres": {
+  "groupe": "Pectoraux",
+  "nom": "Développé incliné haltères",
+  "zone": "Haut de la poitrine",
+  "ressentir": "Haut de la poitrine.",
+  "reglage": "Dossier à environ 30 degrés. Note le poids d’un seul haltère.",
+  "mouvement": "Pousse les haltères au-dessus du haut de la poitrine, puis redescends lentement.",
+  "eviter": "Creuser le dos."
+ },
+ "incline-smith": {
+  "groupe": "Pectoraux",
+  "nom": "Développé incliné à la barre guidée",
+  "zone": "Haut de la poitrine",
+  "ressentir": "Haut de la poitrine.",
+  "reglage": "Dossier à environ 30 degrés, butées réglées.",
+  "mouvement": "Descends vers le haut de la poitrine, puis pousse.",
+  "eviter": "Oublier de régler les butées."
+ },
+ "ecarte-poulie": {
+  "groupe": "Pectoraux",
+  "nom": "Écarté à la poulie",
+  "zone": "Poitrine",
+  "ressentir": "Poitrine.",
+  "reglage": "Un pied devant l’autre, coudes légèrement pliés.",
+  "mouvement": "Rapproche les mains devant toi, puis ouvre lentement.",
+  "eviter": "Plier et tendre les coudes."
+ },
+ "ecarte-halteres": {
+  "groupe": "Pectoraux",
+  "nom": "Écarté aux haltères",
+  "zone": "Poitrine",
+  "ressentir": "Poitrine.",
+  "reglage": "Allongé, haltères légers, coudes légèrement pliés.",
+  "mouvement": "Ouvre les bras jusqu’à un étirement confortable, puis referme.",
+  "eviter": "Descendre trop bas ou trop lourd."
+ },
+ "dips-assistes": {
+  "groupe": "Pectoraux",
+  "nom": "Dips assistés",
+  "zone": "Poitrine, triceps",
+  "ressentir": "Poitrine, triceps.",
+  "reglage": "Genoux ou pieds sur le support. Plus le poids est lourd, plus la machine aide.",
+  "mouvement": "Descends jusqu’à hauteur confortable, puis pousse.",
+  "eviter": "Descendre jusqu’à sentir l’épaule tirer."
+ },
+ "developpe-epaules-machine": {
+  "groupe": "Épaules",
+  "nom": "Développé épaules à la machine",
+  "zone": "Épaules, triceps",
+  "ressentir": "Épaules, triceps.",
+  "reglage": "Poignées à hauteur des épaules, dos contre le dossier.",
+  "mouvement": "Pousse vers le haut sans bloquer les coudes, puis redescends lentement.",
+  "eviter": "Creuser le dos."
+ },
+ "developpe-epaules-halteres": {
+  "groupe": "Épaules",
+  "nom": "Développé épaules aux haltères",
+  "zone": "Épaules, triceps",
+  "ressentir": "Épaules, triceps.",
+  "reglage": "Assis, dossier presque droit. Note le poids d’un seul haltère.",
+  "mouvement": "Pousse au-dessus de la tête, puis redescends à hauteur des oreilles.",
+  "eviter": "Creuser le dos."
+ },
+ "developpe-militaire": {
+  "groupe": "Épaules",
+  "nom": "Développé militaire à la barre",
+  "zone": "Épaules, triceps",
+  "ressentir": "Épaules, triceps.",
+  "reglage": "Debout, barre sur le haut de la poitrine, ventre et fessiers serrés.",
+  "mouvement": "Pousse la barre au-dessus de la tête, puis redescends lentement.",
+  "eviter": "Se pencher en arrière."
+ },
+ "elevations": {
+  "groupe": "Épaules",
+  "nom": "Élévations latérales à la machine",
+  "zone": "Côtés des épaules",
+  "ressentir": "Côtés des épaules.",
+  "reglage": "Épaules alignées avec l’axe de la machine.",
+  "mouvement": "Monte les bras jusqu’à hauteur d’épaules, puis redescends lentement.",
+  "eviter": "Hausser les épaules."
+ },
+ "elevations-poulie": {
+  "groupe": "Épaules",
+  "nom": "Élévations latérales à la poulie",
+  "zone": "Côtés des épaules",
+  "ressentir": "Côtés des épaules.",
+  "reglage": "Poulie basse, poignée dans la main opposée à la machine.",
+  "mouvement": "Monte le bras sur le côté jusqu’à hauteur d’épaule, puis redescends lentement.",
+  "eviter": "Balancer le buste."
+ },
+ "oiseau-machine": {
+  "groupe": "Épaules",
+  "nom": "Oiseau à la machine",
+  "zone": "Arrière des épaules",
+  "ressentir": "Arrière des épaules.",
+  "reglage": "Poitrine contre le dossier, poignées à hauteur d’épaules.",
+  "mouvement": "Écarte les bras vers l’arrière, puis reviens lentement.",
+  "eviter": "Tirer en pliant les coudes."
+ },
+ "oiseau-halteres": {
+  "groupe": "Épaules",
+  "nom": "Oiseau aux haltères",
+  "zone": "Arrière des épaules",
+  "ressentir": "Arrière des épaules.",
+  "reglage": "Buste penché, dos droit, haltères légers.",
+  "mouvement": "Écarte les bras sur les côtés, puis redescends lentement.",
+  "eviter": "Se redresser pour s’aider."
+ },
+ "face-pull": {
+  "groupe": "Épaules",
+  "nom": "Face pull",
+  "zone": "Arrière des épaules, haut du dos",
+  "ressentir": "Arrière des épaules, haut du dos.",
+  "reglage": "Corde à la poulie, à hauteur du visage.",
+  "mouvement": "Tire la corde vers le visage, coudes hauts, puis reviens lentement.",
+  "eviter": "Se pencher en arrière."
+ },
+ "biceps": {
+  "groupe": "Biceps",
+  "nom": "Biceps à la poulie",
+  "zone": "Biceps",
+  "ressentir": "Biceps.",
+  "reglage": "Debout face à la poulie basse, coudes près du corps.",
+  "mouvement": "Plie les bras, puis redescends lentement.",
+  "eviter": "Avancer les coudes ou se balancer."
+ },
+ "curl-halteres": {
+  "groupe": "Biceps",
+  "nom": "Curl aux haltères",
+  "zone": "Biceps",
+  "ressentir": "Biceps.",
+  "reglage": "Debout, coudes près du corps. Note le poids d’un seul haltère.",
+  "mouvement": "Monte les haltères, puis redescends lentement.",
+  "eviter": "Se balancer."
+ },
+ "curl-barre": {
+  "groupe": "Biceps",
+  "nom": "Curl à la barre EZ",
+  "zone": "Biceps",
+  "ressentir": "Biceps.",
+  "reglage": "Debout, mains sur les parties inclinées. Compte le poids de la barre.",
+  "mouvement": "Monte la barre sans bouger les coudes, puis redescends lentement.",
+  "eviter": "Se pencher en arrière."
+ },
+ "curl-marteau": {
+  "groupe": "Biceps",
+  "nom": "Curl marteau",
+  "zone": "Biceps, avant-bras",
+  "ressentir": "Biceps, avant-bras.",
+  "reglage": "Paumes face à face. Note le poids d’un seul haltère.",
+  "mouvement": "Monte les haltères sans tourner les mains, puis redescends lentement.",
+  "eviter": "Se balancer."
+ },
+ "curl-incline": {
+  "groupe": "Biceps",
+  "nom": "Curl incliné aux haltères",
+  "zone": "Biceps",
+  "ressentir": "Biceps.",
+  "reglage": "Dossier incliné, bras pendants, haltères légers.",
+  "mouvement": "Plie les bras sans avancer les coudes, puis redescends lentement.",
+  "eviter": "Décoller les épaules du dossier."
+ },
+ "curl-pupitre": {
+  "groupe": "Biceps",
+  "nom": "Curl pupitre barre",
+  "zone": "Biceps",
+  "ressentir": "Biceps.",
+  "reglage": "Arrière des bras à plat sur le pupitre. Compte le poids de la barre.",
+  "mouvement": "Monte la barre, puis redescends lentement.",
+  "eviter": "Tendre les coudes d’un coup en bas."
+ },
+ "curl-machine": {
+  "groupe": "Biceps",
+  "nom": "Curl à la machine",
+  "zone": "Biceps",
+  "ressentir": "Biceps.",
+  "reglage": "Coudes face à l’axe de la machine, bras bien appuyés.",
+  "mouvement": "Plie les bras, puis reviens lentement.",
+  "eviter": "Décoller les bras du coussin."
+ },
+ "triceps-machine": {
+  "groupe": "Triceps",
+  "nom": "Extension triceps à la machine",
+  "zone": "Triceps",
+  "ressentir": "Triceps.",
+  "reglage": "Coudes face à l’axe de la machine, bras bien appuyés.",
+  "mouvement": "Tends les bras, puis reviens lentement.",
+  "eviter": "Décoller les coudes."
+ },
+ "triceps-nuque-poulie": {
+  "groupe": "Triceps",
+  "nom": "Extension au-dessus de la tête, poulie",
+  "zone": "Triceps",
+  "ressentir": "Triceps.",
+  "reglage": "Dos à la poulie, coudes près de la tête.",
+  "mouvement": "Tends les bras, puis plie lentement.",
+  "eviter": "Creuser le dos ou écarter les coudes."
+ },
+ "triceps-nuque-haltere": {
+  "groupe": "Triceps",
+  "nom": "Extension au-dessus de la tête, haltère",
+  "zone": "Triceps",
+  "ressentir": "Triceps.",
+  "reglage": "Assis, dos droit, haltère bien tenu.",
+  "mouvement": "Tends les bras au-dessus de la tête, puis plie lentement.",
+  "eviter": "Creuser le dos."
+ },
+ "barre-au-front": {
+  "groupe": "Triceps",
+  "nom": "Barre au front",
+  "zone": "Triceps",
+  "ressentir": "Triceps.",
+  "reglage": "Allongé, barre légère au-dessus du front.",
+  "mouvement": "Plie les coudes pour descendre la barre, puis tends les bras.",
+  "eviter": "Écarter les coudes ou aller trop vite."
+ },
+ "dips-machine": {
+  "groupe": "Triceps",
+  "nom": "Dips à la machine",
+  "zone": "Triceps, poitrine",
+  "ressentir": "Triceps, poitrine.",
+  "reglage": "Dos contre le dossier, poignées près du corps.",
+  "mouvement": "Pousse vers le bas, puis remonte lentement.",
+  "eviter": "Monter les épaules vers les oreilles."
+ },
+ "couche-serre": {
+  "groupe": "Triceps",
+  "nom": "Développé couché, prise serrée",
+  "zone": "Triceps, poitrine",
+  "ressentir": "Triceps, poitrine.",
+  "reglage": "Mains largeur des épaules, quelqu’un derrière le banc. Compte le poids de la barre.",
+  "mouvement": "Descends la barre, coudes près du corps, puis pousse.",
+  "eviter": "Serrer les mains au point d’avoir mal aux poignets."
+ },
+ "crunch-poulie": {
+  "groupe": "Abdos",
+  "nom": "Crunch à la poulie",
+  "zone": "Abdos",
+  "ressentir": "Abdos.",
+  "reglage": "À genoux, corde de chaque côté de la tête.",
+  "mouvement": "Enroule le buste vers le bassin, puis remonte lentement.",
+  "eviter": "Tirer avec les bras."
+ },
+ "releve-genoux": {
+  "groupe": "Abdos",
+  "nom": "Relevés de genoux à la chaise",
+  "zone": "Abdos",
+  "ressentir": "Abdos.",
+  "reglage": "Dos contre le dossier, avant-bras sur les appuis.",
+  "mouvement": "Monte les genoux vers la poitrine, puis redescends lentement.",
+  "eviter": "Se balancer."
+ },
+ "releve-jambes": {
+  "groupe": "Abdos",
+  "nom": "Relevés de jambes à la chaise",
+  "zone": "Abdos",
+  "ressentir": "Abdos.",
+  "reglage": "Dos contre le dossier, avant-bras sur les appuis.",
+  "mouvement": "Monte les jambes presque tendues, puis redescends lentement.",
+  "eviter": "Creuser le dos en bas."
+ },
+ "pallof": {
+  "groupe": "Abdos",
+  "nom": "Pallof press à la poulie",
+  "zone": "Abdos, côtés du ventre",
+  "ressentir": "Abdos, côtés du ventre.",
+  "reglage": "De profil à la poulie, poignée contre la poitrine.",
+  "mouvement": "Tends les bras devant toi sans tourner, puis reviens.",
+  "eviter": "Laisser le buste tourner vers la machine."
+ }
+}

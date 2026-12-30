@@ -222,6 +222,10 @@ button.av:active{background:var(--fond)}
 .demo+.volet{padding-top:14px}
 .autour .case{font-weight:500}
 [data-ecran=fin] .exercice{padding:16px}
+.bib{margin-top:14px}
+#feuille .recherche{background:var(--fond);position:sticky;top:0;z-index:2}
+#feuille .groupe{margin-top:14px}
+#feuille .liste{padding-inline:0;box-shadow:none}
 ::view-transition-old(root){animation:sort .14s ease-out both}
 ::view-transition-new(root){animation:entre .24s ease-out both}
 @keyframes sort{to{opacity:0}}

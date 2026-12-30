@@ -7,7 +7,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const I = { retour: 'M15 5l-7 7 7 7', suite: 'M9 5l7 7-7 7', check: 'M5 12.5l4.5 4.5L19 7.5', maison: 'M4 11l8-7 8 7v9H4z', halt: 'M2 12h20M6 6v12M18 6v12', hist: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', play: 'M8 5l11 7-11 7z' };
 
-let P = null, videos = {};
+let P = null, videos = {}, BIBLIO = {}; // BIBLIO : exercices disponibles pour composer un programme
 let D = { moi: null, seances: [], encours: null, reglages: {}, code: null, codeQui: null, aSupprimer: [] };
 
 /* ---------- données ---------- */
@@ -22,7 +22,7 @@ function garder() {
 const nombre = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
 const fr = n => String(n).replace('.', ',');
 const ANCIENS = { 'incline-barre': 'Développé incliné barre', 'curl-pupitre': 'Curl pupitre barre', 'incline-halteres': 'Développé incliné haltères', elevations: 'Élévations latérales machine', incline: 'Développé incliné machine', biceps: 'Biceps à la poulie' }; /* noms des exercices retirés, pour les séances déjà notées */
-const exo = id => P.exercices[id] || { nom: ANCIENS[id] || id, zone: '' };
+const exo = id => P.exercices[id] || BIBLIO[id] || { nom: ANCIENS[id] || id, zone: '' };
 const moi = () => P.profils[D.moi];
 const miennes = () => D.seances.filter(s => s.qui === D.moi).sort((a, b) => a.date < b.date ? 1 : -1);
 const derniere = id => miennes().find(s => s.sets[id] && s.sets[id].length)?.sets[id] || [];
@@ -53,9 +53,10 @@ const ligneExo = (id, sous, titre) => `<button data-a="fiche" data-id="${id}" da
 /* Dessins des machines : RepDB (repdb.co), usage gratuit dans une appli avec mention. Deux positions par exercice. La presse inclinée est un dessin fait pour l'appli. */
 const DESSINS = ['presse', 'tirage-vertical', 'pec-deck', 'leg-curl', 'elevations-halteres', 'triceps', 'hip-thrust', 'tirage-horizontal', 'incline-machine', 'extension', 'crunch', 'pupitre-machine', 'rameur', 'velo-tapis'];
 const NOTES_DESSIN = { 'incline-machine': 'Ta machine peut avoir une forme différente. Le mouvement est le même.', 'hip-thrust': 'Ta machine peut avoir une forme différente. Le mouvement est le même.', 'pupitre-machine': 'Ta machine peut avoir une pile de poids à la place des disques. Le mouvement est le même.' };
-const aDessin = id => DESSINS.includes(id);
+const aDessin = id => DESSINS.includes(id) || Object.hasOwn(BIBLIO, id);
+const FIXES = ['velo-tapis', 'hack-squat', 'adduction']; // deux vues différentes : côte à côte, sans animation
 const vignette = (id, cl = '') => aDessin(id) ? `<img class="vignette ${cl}" src="dessins/${id}-1.webp" alt="" width="56" height="56" decoding="async">` : `<span class="vignette vide ${cl}">${ico(I.halt)}</span>`;
-const demo = id => aDessin(id) ? `<figure class="demo ${id === 'velo-tapis' ? 'fixe' : ''}"><div role="img" aria-label="${esc(exo(id).nom)}${id === 'velo-tapis' ? '' : ' : position de départ, puis position d’arrivée'}"><img src="dessins/${id}-1.webp" alt="" width="480" height="480"><img src="dessins/${id}-2.webp" alt="" width="480" height="480"></div>${NOTES_DESSIN[id] ? `<figcaption>${NOTES_DESSIN[id]}</figcaption>` : ''}</figure>` : '';
+const demo = id => aDessin(id) ? `<figure class="demo ${FIXES.includes(id) ? 'fixe' : ''}"><div role="img" aria-label="${esc(exo(id).nom)}${id === 'velo-tapis' ? '' : ' : position de départ, puis position d’arrivée'}"><img src="dessins/${id}-1.webp" alt="" width="480" height="480"><img src="dessins/${id}-2.webp" alt="" width="480" height="480"></div>${NOTES_DESSIN[id] ? `<figcaption>${NOTES_DESSIN[id]}</figcaption>` : ''}</figure>` : '';
 const credit = '<p class="credit">Dessins : <a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>';
 const dureeRepos = s => s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ' ' + s % 60 : ''}`;
 Object.assign(I, { montre: 'M12 9v4l2.5 1.5M9 2h6M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0z', aide: 'M12 17v-5M12 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', cherche: 'M20 20l-4.5-4.5M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z', bas: 'M6 9l6 6 6-6' });
@@ -372,9 +373,10 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-a]')
 onglets.addEventListener('click', e => { if (e.target.closest('a')) pile++; });
 document.addEventListener('input', e => {
   if (e.target.id === 'recherche') {
-    const q = sansAccent(e.target.value.trim()); let n = 0;
-    document.querySelectorAll('.groupe').forEach(g => { let k = 0; g.querySelectorAll('[data-cherche]').forEach(b => { b.hidden = !b.dataset.cherche.includes(q); if (!b.hidden) k++; }); g.hidden = !k; n += k; });
-    $('#rien').hidden = n > 0; return;
+    const mots = sansAccent(e.target.value).split(/\s+/).filter(Boolean); let n = 0;
+    const zone = e.target.closest('dialog') || vue;
+    zone.querySelectorAll('.groupe').forEach(g => { let k = 0; g.querySelectorAll('[data-cherche]').forEach(b => { b.hidden = !mots.every(m => b.dataset.cherche.includes(m)); if (!b.hidden) k++; }); g.hidden = !k; n += k; });
+    $('#rien', zone).hidden = n > 0; return;
   }
   const c = e.target.dataset.c; if (!c) return;
   if (c === 'kg' || c === 'reps') {

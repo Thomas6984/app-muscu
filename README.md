@@ -12,3 +12,7 @@ Les notes restent sur chaque téléphone, sauf si la personne active le partage 
 ## Dessins
 
 La presse inclinée (`incline-machine`) est un dessin fait pour l'appli. Les autres dessins du dossier `dessins/` viennent de RepDB : Exercise data by [RepDB (repdb.co)](https://repdb.co). Ils ont été redimensionnés et leur fond uniformisé. Leur licence permet de les utiliser dans l'appli avec cette mention, mais pas de les redistribuer comme collection.
+
+## Bibliothèque
+
+`bibliotheque.json` contient les exercices proposés dans l'espace coach. Un exercice n'apparaît chez une cliente que s'il est ajouté à une de ses séances, puis publié.

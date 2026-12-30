@@ -125,11 +125,11 @@ Object.assign(ecrans, {
   reglerprofil(k) {
     const p = B().profils[k]; if (!p || !acces()) return ecrans.coach();
     const b = `profils.${k}.`;
-    return haut('Programme de ' + p.nom, { retour: 'coach' }) + `<div class="corps avecbarre"><section class="carte"><h2>Ton mot</h2>${champ(b + 'mot.titre', 'Titre', p.mot.titre)}${champ(b + 'mot.texte', 'Message', p.mot.texte, { long: 1 })}</section><section class="carte"><h2>${p.actif ? 'Séances ouvertes' : 'Séances fermées'}</h2><p class="gris">${p.actif ? 'Elle peut commencer ses séances.' : 'Elle voit les fiches, mais ne peut pas commencer de séance.'}</p><button class="btn clair" data-a="ouvrir" data-k="${k}">${p.actif ? 'Fermer ses séances' : 'Ouvrir ses séances'}</button></section>${p.actif ? `<section class="carte"><h2>Objectifs</h2><div class="deux">${champ(b + 'series', 'Séries', p.series, { num: 1 })}${champ(b + 'repos', 'Repos (secondes)', p.repos, { num: 1 })}${champ(b + 'repsMin', 'Répétitions, minimum', p.repsMin, { num: 1 })}${champ(b + 'repsMax', 'Répétitions, maximum', p.repsMax, { num: 1 })}</div>${champ(b + 'echauffement', 'Échauffement', p.echauffement)}${champ(b + 'cardio', 'Fin de séance', p.cardio)}</section>` : ''}${Object.entries(p.seances).map(([l, L]) => `<section class="carte"><h2>Séance ${l}</h2><div class="ordre" data-k="${k}" data-l="${l}">${L.map((id, i) => `<div><button class="poignee" data-n="${i}" aria-label="Déplacer ${esc(B().exercices[id]?.nom)}, position ${i + 1} sur ${L.length}. Flèches haut et bas au clavier.">${ico('M5 8h14M5 12h14M5 16h14')}</button><span>${esc(B().exercices[id]?.nom)}</span><button class="rond rouge" data-a="retirer" data-k="${k}" data-l="${l}" data-n="${i}" aria-label="Retirer ${esc(B().exercices[id]?.nom)}">${ico('M6 6l12 12M18 6L6 18')}</button></div>`).join('')}</div><button class="btn clair" data-a="ajouter" data-k="${k}" data-l="${l}">Ajouter un exercice</button></section>`).join('')}</div>${barrePublier()}`;
+    return haut('Programme de ' + p.nom, { retour: 'coach' }) + `<div class="corps avecbarre"><section class="carte"><h2>Ton mot</h2>${champ(b + 'mot.titre', 'Titre', p.mot.titre)}${champ(b + 'mot.texte', 'Message', p.mot.texte, { long: 1 })}</section><section class="carte"><h2>${p.actif ? 'Séances ouvertes' : 'Séances fermées'}</h2><p class="gris">${p.actif ? 'Elle peut commencer ses séances.' : 'Elle voit les fiches, mais ne peut pas commencer de séance.'}</p><button class="btn clair" data-a="ouvrir" data-k="${k}">${p.actif ? 'Fermer ses séances' : 'Ouvrir ses séances'}</button></section>${p.actif ? `<section class="carte"><h2>Objectifs</h2><div class="deux">${champ(b + 'series', 'Séries', p.series, { num: 1 })}${champ(b + 'repos', 'Repos (secondes)', p.repos, { num: 1 })}${champ(b + 'repsMin', 'Répétitions, minimum', p.repsMin, { num: 1 })}${champ(b + 'repsMax', 'Répétitions, maximum', p.repsMax, { num: 1 })}</div>${champ(b + 'echauffement', 'Échauffement', p.echauffement)}${champ(b + 'cardio', 'Fin de séance', p.cardio)}</section>` : ''}${Object.entries(p.seances).map(([l, L]) => `<section class="carte"><h2>Séance ${l}</h2><div class="ordre" data-k="${k}" data-l="${l}">${L.map((id, i) => `<div><button class="poignee" data-n="${i}" aria-label="Déplacer ${esc(B().exercices[id]?.nom)}, position ${i + 1} sur ${L.length}. Flèches haut et bas au clavier.">${ico('M5 8h14M5 12h14M5 16h14')}</button><span>${esc(B().exercices[id]?.nom)}</span><button class="rond" data-a="remplacer" data-k="${k}" data-l="${l}" data-n="${i}" aria-label="Remplacer ${esc(B().exercices[id]?.nom)}">${ico('M4 8h15l-4-4M20 16H5l4 4')}</button><button class="rond rouge" data-a="retirer" data-k="${k}" data-l="${l}" data-n="${i}" aria-label="Retirer ${esc(B().exercices[id]?.nom)}">${ico('M6 6l12 12M18 6L6 18')}</button></div>`).join('')}</div><button class="btn clair" data-a="ajouter" data-k="${k}" data-l="${l}">Ajouter un exercice</button></section>`).join('')}</div>${barrePublier()}`;
   },
   reglerexos() {
     if (!acces()) return ecrans.coach();
-    return haut('Exercices', { retour: 'coach' }) + `<div class="corps avecbarre"><section class="carte liste">${Object.entries(B().exercices).map(([id, x]) => `<button data-a="aller" data-vers="reglerexo-${id}">${vignette(id)}<span class="nomexo"><b>${esc(x.nom || 'Sans nom')}</b><span>${lienVideo(x) ? 'Vidéo ajoutée' : 'Sans vidéo'}</span></span>${ico(I.suite)}</button>`).join('')}</section><button class="btn clair" data-a="nouvelExo">Créer un exercice</button></div>${barrePublier()}`;
+    return haut('Exercices', { retour: 'coach' }) + `<div class="corps avecbarre"><section class="carte liste">${Object.entries(B().exercices).map(([id, x]) => `<button data-a="aller" data-vers="reglerexo-${id}">${vignette(id)}<span class="nomexo"><b>${esc(x.nom || 'Sans nom')}</b><span>${lienVideo(x) ? 'Vidéo ajoutée' : 'Sans vidéo'}</span></span>${ico(I.suite)}</button>`).join('')}</section><button class="btn clair" data-a="nouvelExo">Créer un exercice</button><h2 class="bib">Bibliothèque</h2><p class="gris">Touche un exercice pour voir sa fiche. Pour l’utiliser, ouvre le programme de Christine ou de Fanny, puis « Ajouter » ou le bouton de remplacement.</p>${chercheur()}${groupesExo(id => !B().exercices[id], 'fiche')}</div>${barrePublier()}`;
   },
   reglerexo(id) {
     const x = B().exercices[id]; if (!x || !acces()) return ecrans.coach();
@@ -142,6 +142,19 @@ Object.assign(ecrans, {
     return haut('Publication directe', { retour: 'coach' }) + `<div class="corps"><section class="carte"><h2>${ok ? 'Activée sur cet appareil' : 'À faire une seule fois'}</h2>${ok ? '<p>Quand tu touches Publier, le programme est mis à jour dans ton dépôt GitHub.</p><button class="btn danger" data-a="retirerGithub">Retirer l’accès de cet appareil</button>' : '<ol class="etapes"><li>Ouvre la page GitHub ci-dessous, connecté à ton compte.</li><li>Donne un nom, par exemple « appli muscu », et une date d’expiration.</li><li>Repository access : « Only select repositories », puis app-muscu.</li><li>Permissions : ajoute « Contents », puis règle-le sur « Read and write ».</li><li>Touche « Generate token », copie-le et colle-le ici.</li></ol><a class="btn clair" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Ouvrir la page GitHub</a><label class="gris" for="jeton">Ton token</label><input class="champ" id="jeton" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"><button class="btn" data-a="garderGithub">Activer</button>'}</section><section class="carte"><h3>À savoir</h3><p class="gris">Le token reste sur cet appareil et permet de modifier ce dépôt. Ne le colle nulle part ailleurs, même pas dans une conversation. Tu peux le supprimer à tout moment sur GitHub.</p></section></div>`;
   }
 });
+
+/* ---------- choix d'un exercice ---------- */
+const GROUPES = ['Fessiers', 'Quadriceps', 'Ischios', 'Adducteurs', 'Mollets', 'Dos', 'Lombaires', 'Pectoraux', 'Épaules', 'Biceps', 'Triceps', 'Abdos', 'Autres'];
+let choix = null;
+const chercheur = () => `<label class="recherche">${ico(I.cherche)}<input id="recherche" type="search" placeholder="Exercice ou muscle" aria-label="Chercher un exercice ou un muscle" autocomplete="off" enterkeyhint="search"></label>`;
+function groupesExo(garde, action, premier) {
+  const T = Object.entries({ ...BIBLIO, ...B().exercices }).filter(([id, x]) => x.type !== 'cardio' && garde(id)), de = x => GROUPES.includes(x.groupe) ? x.groupe : 'Autres';
+  return [...GROUPES].sort((a, b) => (b === premier) - (a === premier)).map(g => { const L = T.filter(([, x]) => de(x) === g); return L.length ? `<div class="groupe"><p class="sec">${g}</p><section class="carte liste">${L.map(([id, x]) => `<button data-a="${action}" data-id="${id}" data-cherche="${esc(sansAccent(`${x.nom} ${x.zone} ${g}`))}">${vignette(id).replace('<img ', '<img loading="lazy" ')}<span class="nomexo"><b>${esc(x.nom || 'Sans nom')}</b><span>${esc(x.zone)}</span></span>${ico(action === 'fiche' ? I.suite : 'M12 5v14M5 12h14')}</button>`).join('')}</section></div>` : ''; }).join('') + '<p id="rien" class="gris" hidden>Aucun exercice ne correspond.</p>';
+}
+function choisirExo(titre, k, l, n) {
+  const deja = B().profils[k].seances[l]; choix = { k, l, n };
+  ouvrirFeuille('choix', titre, chercheur() + groupesExo(id => !deja.includes(id), 'prendreExo', B().exercices[deja[n]]?.groupe));
+}
 
 /* ---------- publication ---------- */
 const enBase64 = t => { let s = ''; for (const o of new TextEncoder().encode(t)) s += String.fromCharCode(o); return btoa(s); };
@@ -227,9 +240,14 @@ Object.assign(actions, {
     demander('Ouvrir ses séances ?', 'Confirme qu’elle a un avis médical favorable pour s’entraîner, puis règle ses objectifs en suivant les limites données.', [{ nom: 'Je confirme, ouvrir', faire: () => { modifier(q => { q.profils[k].actif = true; }); afficher(true); } }, { nom: 'Pas encore', style: 'nu' }]);
   },
   retirer: b => { const { k, l, n } = b.dataset; modifier(q => { q.profils[k].seances[l].splice(+n, 1); }); afficher(true); },
-  ajouter: b => {
-    const { k, l } = b.dataset, deja = B().profils[k].seances[l], L = Object.entries(B().exercices).filter(([id, x]) => x.type !== 'cardio' && !deja.includes(id));
-    demander('Ajouter à la séance ' + l, 'Choisis un exercice.', [...L.map(([id, x]) => ({ nom: x.nom || 'Sans nom', style: 'clair', faire: () => { modifier(q => { q.profils[k].seances[l].push(id); }); afficher(true); } })), { nom: 'Fermer', style: 'nu' }]);
+  ajouter: b => { const { k, l } = b.dataset; choisirExo('Ajouter à la séance ' + l, k, l, null); },
+  remplacer: b => { const { k, l, n } = b.dataset; choisirExo('Remplacer ' + (B().exercices[B().profils[k].seances[l][+n]]?.nom || 'l’exercice'), k, l, +n); },
+  prendreExo: b => {
+    const { k, l, n } = choix || {}, id = b.dataset.id; if (!k) return; choix = null;
+    fermerFeuille(() => {
+      modifier(q => { q.exercices[id] ??= copie(BIBLIO[id]); const L = q.profils[k].seances[l]; if (L.includes(id)) return; n === null ? L.push(id) : L.splice(n, 1, id); });
+      afficher(true); dire(n === null ? 'Exercice ajouté. Pense à publier.' : 'Exercice remplacé. Pense à publier.');
+    });
   },
   nouvelExo: () => { const id = 'ex' + Date.now().toString(36); modifier(q => { q.exercices[id] = { nom: '', zone: '', ressentir: '', reglage: '', mouvement: '', eviter: '' }; }); aller('reglerexo-' + id); }
 });
@@ -275,6 +293,7 @@ document.addEventListener('keydown', e => {
   const charger = async f => { const r = await fetch(f, { cache: 'no-cache' }); if (!r.ok) throw 0; return r.json(); };
   try { P = await charger('programme.json'); }
   catch (e) { vue.innerHTML = '<div class="corps"><section class="carte"><h2>Le programme ne se charge pas</h2><p>Vérifie ta connexion, puis réessaie.</p><button class="btn" onclick="location.reload()">Réessayer</button></section></div>'; return; }
+  try { BIBLIO = await charger('bibliotheque.json'); } catch (e) { /* le programme fonctionne sans elle */ }
   try { videos = await charger('videos.json'); } catch (e) { /* les consignes restent lisibles sans vidéo */ }
   try { const u = (await charger('config.json')).api; if (/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)) API = u; } catch (e) { /* appli locale */ }
   const publie = API ? relire(CLE_PROG) : null;
@@ -284,5 +303,7 @@ document.addEventListener('keydown', e => {
   if (D.encours && !(P.profils[D.encours.qui] && D.encours.qui === D.moi)) D.encours = null;
   afficher(); synchroniser(); if (API && C.code) actualiser();
   navigator.storage?.persist?.().catch(() => {});
+  // Les dessins ajoutés depuis la bibliothèque sont chargés d'avance, pour la salle sans réseau.
+  if (D.moi && P.profils[D.moi]) for (const id of Object.values(P.profils[D.moi].seances).flat()) if (!DESSINS.includes(id) && aDessin(id)) for (const n of [1, 2]) new Image().src = `dessins/${id}-${n}.webp`;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
