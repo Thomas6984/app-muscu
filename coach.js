@@ -228,7 +228,7 @@ Object.assign(actions, {
   },
   retirer: b => { const { k, l, n } = b.dataset; modifier(q => { q.profils[k].seances[l].splice(+n, 1); }); afficher(true); },
   ajouter: b => {
-    const { k, l } = b.dataset, deja = B().profils[k].seances[l], L = Object.entries(B().exercices).filter(([id]) => !deja.includes(id));
+    const { k, l } = b.dataset, deja = B().profils[k].seances[l], L = Object.entries(B().exercices).filter(([id, x]) => x.type !== 'cardio' && !deja.includes(id));
     demander('Ajouter à la séance ' + l, 'Choisis un exercice.', [...L.map(([id, x]) => ({ nom: x.nom || 'Sans nom', style: 'clair', faire: () => { modifier(q => { q.profils[k].seances[l].push(id); }); afficher(true); } })), { nom: 'Fermer', style: 'nu' }]);
   },
   nouvelExo: () => { const id = 'ex' + Date.now().toString(36); modifier(q => { q.exercices[id] = { nom: '', zone: '', ressentir: '', reglage: '', mouvement: '', eviter: '' }; }); aller('reglerexo-' + id); }

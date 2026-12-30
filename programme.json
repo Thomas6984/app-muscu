@@ -65,13 +65,13 @@
       "mouvement": "Tire la poignée vers le ventre en serrant les omoplates, puis reviens lentement.",
       "eviter": "Se pencher en arrière pour tirer."
     },
-    "incline-barre": {
-      "nom": "Développé incliné barre",
+    "incline-machine": {
+      "nom": "Développé incliné machine",
       "zone": "Haut de la poitrine",
       "ressentir": "Le haut de la poitrine.",
-      "reglage": "Banc avec supports de barre, dossier à environ 30 degrés. Yeux sous la barre, dos et tête contre le banc, pieds à plat. Compte le poids de la barre dans les kilos.",
-      "mouvement": "Descends la barre lentement vers le haut de la poitrine, puis pousse-la au-dessus de toi.",
-      "eviter": "T’entraîner sans quelqu’un derrière le banc, ou creuser le dos."
+      "reglage": "Siège réglé pour que les poignées arrivent en haut de la poitrine. Dos et tête contre le dossier, pieds à plat. Compte tous les disques, des deux côtés.",
+      "mouvement": "Pousse les poignées vers le haut, sans bloquer les coudes, puis reviens lentement.",
+      "eviter": "Décoller le dos du dossier ou monter les épaules vers les oreilles."
     },
     "extension": {
       "nom": "Extension des jambes",
@@ -96,6 +96,24 @@
       "reglage": "Siège réglé pour que l’arrière des bras repose à plat sur le pupitre, coudes face à l’axe de la machine.",
       "mouvement": "Plie les bras pour monter la poignée, puis redescends lentement.",
       "eviter": "Décoller les bras du pupitre ou tendre les coudes d’un coup en bas."
+    },
+    "rameur": {
+      "type": "cardio",
+      "nom": "Rameur",
+      "zone": "Échauffement",
+      "ressentir": "Tout le corps, surtout les jambes et le dos.",
+      "reglage": "Pieds bien attachés, résistance légère.",
+      "mouvement": "Pousse avec les jambes, bascule un peu le buste en arrière, puis tire la poignée vers le bas des côtes. Reviens dans l’ordre inverse.",
+      "eviter": "Arrondir le dos ou tirer avec les bras avant de pousser avec les jambes."
+    },
+    "velo-tapis": {
+      "type": "cardio",
+      "nom": "Vélo ou tapis de course",
+      "zone": "Cardio",
+      "ressentir": "Ton souffle s’accélère, mais tu peux encore parler.",
+      "reglage": "Vélo : selle à hauteur de hanche, genou encore un peu plié en bas. Tapis : accroche la pince de sécurité.",
+      "mouvement": "Commence doucement, puis garde une allure régulière. Sur le tapis, marcher vite suffit.",
+      "eviter": "Partir trop vite, ou descendre du tapis avant l’arrêt complet."
     }
   },
   "profils": {
@@ -111,7 +129,7 @@
       "repsMax": 15,
       "repos": 90,
       "echauffement": "10 min de rameur, à allure tranquille",
-      "cardio": "15 min de vélo. Tu dois pouvoir parler.",
+      "cardio": "20 min de vélo ou de tapis de course. Optionnel, mais c’est mieux de le faire.",
       "seances": {
         "A": [
           "presse",
@@ -124,7 +142,7 @@
         "B": [
           "hip-thrust",
           "tirage-horizontal",
-          "incline-barre",
+          "incline-machine",
           "extension",
           "crunch",
           "pupitre-machine"
@@ -150,7 +168,7 @@
         "B": [
           "hip-thrust",
           "tirage-horizontal",
-          "incline-barre",
+          "incline-machine",
           "extension",
           "pupitre-machine"
         ]

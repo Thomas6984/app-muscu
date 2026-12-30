@@ -11,4 +11,4 @@ Les notes restent sur chaque téléphone, sauf si la personne active le partage 
 
 ## Dessins
 
-Les dessins du dossier `dessins/` viennent de RepDB : Exercise data by [RepDB (repdb.co)](https://repdb.co). Ils ont été redimensionnés et leur fond uniformisé. Leur licence permet de les utiliser dans l'appli avec cette mention, mais pas de les redistribuer comme collection.
+La presse inclinée (`incline-machine`) est un dessin fait pour l'appli. Les autres dessins du dossier `dessins/` viennent de RepDB : Exercise data by [RepDB (repdb.co)](https://repdb.co). Ils ont été redimensionnés et leur fond uniformisé. Leur licence permet de les utiliser dans l'appli avec cette mention, mais pas de les redistribuer comme collection.
