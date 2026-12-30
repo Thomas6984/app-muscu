@@ -21,7 +21,8 @@ function garder() {
 }
 const nombre = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
 const fr = n => String(n).replace('.', ',');
-const exo = id => P.exercices[id] || { nom: id, zone: '' };
+const ANCIENS = { incline: 'Développé incliné machine', biceps: 'Biceps à la poulie' }; /* noms des exercices retirés, pour les séances déjà notées */
+const exo = id => P.exercices[id] || { nom: ANCIENS[id] || id, zone: '' };
 const moi = () => P.profils[D.moi];
 const miennes = () => D.seances.filter(s => s.qui === D.moi).sort((a, b) => a.date < b.date ? 1 : -1);
 const derniere = id => miennes().find(s => s.sets[id] && s.sets[id].length)?.sets[id] || [];
@@ -50,8 +51,8 @@ const mot = p => `<section class="carte mot"><small>Le mot de Thomas</small><h2>
 const ligneExo = (id, sous) => `<button data-a="fiche" data-id="${id}" data-cherche="${esc(sansAccent(exo(id).nom + ' ' + exo(id).zone))}">${vignette(id)}<span class="nomexo"><b>${esc(exo(id).nom)}</b><span>${esc(typeof sous === 'string' ? sous : exo(id).zone)}</span></span>${ico(I.suite)}</button>`;
 
 /* Dessins des machines : RepDB (repdb.co), usage gratuit dans une appli avec mention. Deux positions par exercice. */
-const DESSINS = ['presse', 'tirage-vertical', 'pec-deck', 'leg-curl', 'elevations', 'triceps', 'hip-thrust', 'tirage-horizontal', 'incline', 'extension', 'crunch', 'biceps'];
-const NOTES_DESSIN = { incline: 'Le dessin montre la version à plat. Sur ta machine inclinée, tu pousses vers le haut, en diagonale.', elevations: 'Ta machine peut avoir une pile de poids à la place des disques. Le mouvement est le même.', 'hip-thrust': 'Ta machine peut avoir une forme différente. Le mouvement est le même.' };
+const DESSINS = ['presse', 'tirage-vertical', 'pec-deck', 'leg-curl', 'elevations', 'triceps', 'hip-thrust', 'tirage-horizontal', 'incline-halteres', 'extension', 'crunch', 'curl-pupitre'];
+const NOTES_DESSIN = { 'incline-halteres': 'Incline le dossier un peu moins que sur le dessin : environ 30 degrés.', 'curl-pupitre': 'Barre trop lourde ? Prends des haltères légers ou la machine à pupitre, le mouvement est le même.', elevations: 'Ta machine peut avoir une pile de poids à la place des disques. Le mouvement est le même.', 'hip-thrust': 'Ta machine peut avoir une forme différente. Le mouvement est le même.' };
 const aDessin = id => DESSINS.includes(id);
 const vignette = (id, cl = '') => aDessin(id) ? `<img class="vignette ${cl}" src="dessins/${id}-1.webp" alt="" width="56" height="56" decoding="async">` : `<span class="vignette vide ${cl}">${ico(I.halt)}</span>`;
 const demo = id => aDessin(id) ? `<figure class="demo"><div role="img" aria-label="${esc(exo(id).nom)} : position de départ, puis position d’arrivée"><img src="dessins/${id}-1.webp" alt="" width="480" height="480"><img src="dessins/${id}-2.webp" alt="" width="480" height="480"></div>${NOTES_DESSIN[id] ? `<figcaption>${NOTES_DESSIN[id]}</figcaption>` : ''}</figure>` : '';

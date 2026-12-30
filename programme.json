@@ -65,13 +65,13 @@
       "mouvement": "Tire la poignée vers le ventre en serrant les omoplates, puis reviens lentement.",
       "eviter": "Se pencher en arrière pour tirer."
     },
-    "incline": {
-      "nom": "Développé incliné",
+    "incline-halteres": {
+      "nom": "Développé incliné haltères",
       "zone": "Haut de la poitrine",
       "ressentir": "Le haut de la poitrine.",
-      "reglage": "Siège réglé pour avoir les poignées à hauteur du haut de la poitrine. Dos contre le dossier.",
-      "mouvement": "Pousse vers le haut et l’avant, puis reviens lentement.",
-      "eviter": "Décoller le dos ou bloquer les coudes d’un coup."
+      "reglage": "Dossier du banc à environ 30 degrés, dos et tête contre le banc, pieds à plat. Installe-toi avec les haltères posés sur les cuisses. Note le poids d’un seul haltère.",
+      "mouvement": "Pousse les haltères au-dessus du haut de la poitrine, puis redescends lentement.",
+      "eviter": "Creuser le dos ou laisser tomber les bras en bas."
     },
     "extension": {
       "nom": "Extension des jambes",
@@ -89,13 +89,13 @@
       "mouvement": "Enroule le buste avec les abdos, puis reviens lentement.",
       "eviter": "Tirer avec les bras."
     },
-    "biceps": {
-      "nom": "Biceps à la poulie",
+    "curl-pupitre": {
+      "nom": "Curl pupitre",
       "zone": "Bras",
       "ressentir": "L’avant des bras, au-dessus du coude.",
-      "reglage": "Poulie en bas, coudes le long du corps.",
-      "mouvement": "Plie les bras sans bouger les coudes, puis redescends lentement.",
-      "eviter": "Balancer le buste pour monter."
+      "reglage": "Siège réglé pour que l’arrière des bras repose à plat sur le pupitre. Compte le poids de la barre dans les kilos.",
+      "mouvement": "Plie les bras pour monter la barre, puis redescends lentement.",
+      "eviter": "Décoller les bras du pupitre ou tendre les coudes d’un coup en bas."
     }
   },
   "profils": {
@@ -124,10 +124,10 @@
         "B": [
           "hip-thrust",
           "tirage-horizontal",
-          "incline",
+          "incline-halteres",
           "extension",
           "crunch",
-          "biceps"
+          "curl-pupitre"
         ]
       }
     },
@@ -150,9 +150,9 @@
         "B": [
           "hip-thrust",
           "tirage-horizontal",
-          "incline",
+          "incline-halteres",
           "extension",
-          "biceps"
+          "curl-pupitre"
         ]
       }
     }
