@@ -89,12 +89,12 @@
       "mouvement": "Enroule le buste avec les abdos, puis reviens lentement.",
       "eviter": "Tirer avec les bras."
     },
-    "curl-pupitre": {
-      "nom": "Curl pupitre",
+    "pupitre-machine": {
+      "nom": "Curl pupitre machine",
       "zone": "Bras",
       "ressentir": "L’avant des bras, au-dessus du coude.",
-      "reglage": "Siège réglé pour que l’arrière des bras repose à plat sur le pupitre. Compte le poids de la barre dans les kilos.",
-      "mouvement": "Plie les bras pour monter la barre, puis redescends lentement.",
+      "reglage": "Siège réglé pour que l’arrière des bras repose à plat sur le pupitre, coudes face à l’axe de la machine.",
+      "mouvement": "Plie les bras pour monter la poignée, puis redescends lentement.",
       "eviter": "Décoller les bras du pupitre ou tendre les coudes d’un coup en bas."
     }
   },
@@ -127,7 +127,7 @@
           "incline-barre",
           "extension",
           "crunch",
-          "curl-pupitre"
+          "pupitre-machine"
         ]
       }
     },
@@ -152,7 +152,7 @@
           "tirage-horizontal",
           "incline-barre",
           "extension",
-          "curl-pupitre"
+          "pupitre-machine"
         ]
       }
     }
