@@ -129,7 +129,7 @@ Object.assign(ecrans, {
   },
   reglerexos() {
     if (!acces()) return ecrans.coach();
-    return haut('Exercices', { retour: 'coach' }) + `<div class="corps avecbarre"><section class="carte liste">${Object.entries(B().exercices).map(([id, x]) => `<button data-a="aller" data-vers="reglerexo-${id}"><span><b>${esc(x.nom || 'Sans nom')}</b><span>${lienVideo(x) ? 'Vidéo ajoutée' : 'Sans vidéo'}</span></span>${ico(I.suite)}</button>`).join('')}</section><button class="btn clair" data-a="nouvelExo">Créer un exercice</button></div>${barrePublier()}`;
+    return haut('Exercices', { retour: 'coach' }) + `<div class="corps avecbarre"><section class="carte liste">${Object.entries(B().exercices).map(([id, x]) => `<button data-a="aller" data-vers="reglerexo-${id}">${vignette(id)}<span class="nomexo"><b>${esc(x.nom || 'Sans nom')}</b><span>${lienVideo(x) ? 'Vidéo ajoutée' : 'Sans vidéo'}</span></span>${ico(I.suite)}</button>`).join('')}</section><button class="btn clair" data-a="nouvelExo">Créer un exercice</button></div>${barrePublier()}`;
   },
   reglerexo(id) {
     const x = B().exercices[id]; if (!x || !acces()) return ecrans.coach();

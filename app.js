@@ -47,9 +47,17 @@ function demander(titre, texte, choix) {
 const sansAccent = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const haut = (titre, o = {}) => `<header class="haut">${o.retour ? `<button class="rond" data-a="retour" data-vers="${o.retour}" aria-label="Retour">${ico(I.retour)}</button>` : ''}${o.logo ? '<img src="icones/icone-192.png" alt="">' : ''}<div class="t"><h1>${esc(titre)}</h1>${o.sous ? `<p class="s" id="sous">${esc(o.sous)}</p>` : ''}</div>${o.droite || ''}</header>`;
 const mot = p => `<section class="carte mot"><small>Le mot de Thomas</small><h2>${esc(p.mot.titre)}</h2><p>${esc(p.mot.texte)}</p></section>`;
-const ligneExo = id => `<button data-a="fiche" data-id="${id}" data-cherche="${esc(sansAccent(exo(id).nom + ' ' + exo(id).zone))}"><span><b>${esc(exo(id).nom)}</b><span>${esc(exo(id).zone)}</span></span>${ico(I.suite)}</button>`;
+const ligneExo = (id, sous) => `<button data-a="fiche" data-id="${id}" data-cherche="${esc(sansAccent(exo(id).nom + ' ' + exo(id).zone))}">${vignette(id)}<span class="nomexo"><b>${esc(exo(id).nom)}</b><span>${esc(typeof sous === 'string' ? sous : exo(id).zone)}</span></span>${ico(I.suite)}</button>`;
 
-Object.assign(I, { aide: 'M12 17v-5M12 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', cherche: 'M20 20l-4.5-4.5M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z', bas: 'M6 9l6 6 6-6' });
+/* Dessins des machines : RepDB (repdb.co), usage gratuit dans une appli avec mention. Deux positions par exercice. */
+const DESSINS = ['presse', 'tirage-vertical', 'pec-deck', 'leg-curl', 'elevations', 'triceps', 'hip-thrust', 'tirage-horizontal', 'incline', 'extension', 'crunch', 'biceps'];
+const NOTES_DESSIN = { incline: 'Le dessin montre la version à plat. Sur ta machine inclinée, tu pousses vers le haut, en diagonale.', elevations: 'Ta machine peut avoir une pile de poids à la place des disques. Le mouvement est le même.', 'hip-thrust': 'Ta machine peut avoir une forme différente. Le mouvement est le même.' };
+const aDessin = id => DESSINS.includes(id);
+const vignette = (id, cl = '') => aDessin(id) ? `<img class="vignette ${cl}" src="dessins/${id}-1.webp" alt="" width="56" height="56" decoding="async">` : `<span class="vignette vide ${cl}">${ico(I.halt)}</span>`;
+const demo = id => aDessin(id) ? `<figure class="demo"><div role="img" aria-label="${esc(exo(id).nom)} : position de départ, puis position d’arrivée"><img src="dessins/${id}-1.webp" alt="" width="480" height="480"><img src="dessins/${id}-2.webp" alt="" width="480" height="480"></div>${NOTES_DESSIN[id] ? `<figcaption>${NOTES_DESSIN[id]}</figcaption>` : ''}</figure>` : '';
+const credit = '<p class="credit">Dessins : <a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>';
+const dureeRepos = s => s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ' ' + s % 60 : ''}`;
+Object.assign(I, { montre: 'M12 9v4l2.5 1.5M9 2h6M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0z', aide: 'M12 17v-5M12 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', cherche: 'M20 20l-4.5-4.5M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z', bas: 'M6 9l6 6 6-6' });
 const ecrans = {
   choix() {
     return haut('Bienvenue', { logo: 1 }) + `<div class="corps"><p>À qui est ce téléphone ? Tes kilos et tes répétitions seront enregistrés ici.</p>${Object.entries(P.profils).map(([k, p]) => `<button class="carte profil" data-a="moi" data-k="${k}"><span class="initiale">${esc(p.nom[0])}</span><b>${esc(p.nom)}</b>${ico(I.suite)}</button>`).join('')}<button class="carte profil" data-a="entreeCoach"><span class="initiale">T</span><span><b>Thomas</b><span class="gris">Espace coach</span></span>${ico(I.suite)}</button></div>`;
@@ -61,21 +69,21 @@ const ecrans = {
   profil(k) {
     const p = P.profils[k]; if (!p) return ecrans.accueil();
     const a = k === D.moi, suite = a && p.actif ? prochaine() : null;
-    const s = Object.entries(p.seances).map(([l, L]) => `<section class="carte"><h2>Séance ${l}</h2><p class="gris">${L.map(id => esc(exo(id).nom)).join(', ')}</p>${p.actif ? `<p class="gris">${p.series} séries de ${p.repsMin} à ${p.repsMax} répétitions</p>` : ''}${a && p.actif ? `<button class="btn ${l === suite ? '' : 'clair'}" data-a="commencer" data-l="${l}">Commencer la séance ${l}</button>` : ''}</section>`).join('');
-    return haut(p.nom, { retour: 'accueil' }) + `<div class="corps">${mot(p)}${p.actif ? '' : '<button class="btn" data-a="aller" data-vers="exercices">Découvrir les machines</button>'}${s}</div>`;
+    const s = Object.entries(p.seances).map(([l, L]) => `<section class="carte programme"><div class="tete"><div><h2>Séance ${l}</h2><p class="gris">${pluriel(L.length, 'exercice')}${l === suite ? '. La prochaine' : ''}</p></div></div>${a && p.actif ? `<button class="btn ${l === suite ? '' : 'clair'}" data-a="commencer" data-l="${l}">Commencer la séance ${l}</button>` : ''}<div class="machines">${L.map(id => ligneExo(id, p.actif ? `${pluriel(p.series, 'série')}, ${p.repsMin} à ${p.repsMax} répétitions` : exo(id).zone)).join('')}</div></section>`).join('');
+    return haut(p.nom, { retour: 'accueil' }) + `<div class="corps">${mot(p)}${p.actif ? '' : '<button class="btn" data-a="aller" data-vers="exercices">Découvrir les machines</button>'}${s}${credit}</div>`;
   },
   seance() {
     const e = D.encours; if (!e) return ecrans.accueil();
     const p = moi();
-    return haut('Séance ' + e.seance, { retour: 'accueil', sous: ' ', droite: '<button class="btn court" data-a="terminer">Terminer</button><i class="avance"><b id="avance"></b></i>' }) +
-      `<div class="corps">${p.echauffement ? `<section class="carte"><label class="case"><input type="checkbox" data-c="echauffement" ${e.echauffement ? 'checked' : ''}><span>Échauffement : ${esc(p.echauffement)}</span></label></section>` : ''}${Object.keys(e.sets).map(carteExo).join('')}<button class="btn" data-a="terminer">Terminer la séance</button><button class="btn danger" data-a="abandonner">Abandonner la séance</button></div>`;
+    return haut('Séance ' + e.seance, { retour: 'accueil', droite: '<button class="btn court" data-a="terminer">Terminer</button><i class="avance"><b id="avance"></b></i>' }) +
+      `<div class="stats"><div><span>Durée</span><b id="duree"></b></div><div><span>Séries</span><b id="faites"></b></div><div><span>Exercices</span><b id="finis"></b></div></div><div class="corps">${p.echauffement ? `<section class="carte"><label class="case"><input type="checkbox" data-c="echauffement" ${e.echauffement ? 'checked' : ''}><span>Échauffement : ${esc(p.echauffement)}</span></label></section>` : ''}${Object.keys(e.sets).map(carteExo).join('')}<button class="btn" data-a="terminer">Terminer la séance</button><button class="btn danger" data-a="abandonner">Abandonner la séance</button></div>`;
   },
   fin() {
     const e = D.encours; if (!e) return ecrans.accueil();
     return haut(`Séance ${e.seance} terminée`, { retour: 'seance' }) + `<div class="corps"><section class="carte"><h2>Il reste le cardio</h2><p>${esc(moi().cardio)}</p><label class="case"><input type="checkbox" data-c="cardio" ${e.cardio ? 'checked' : ''}><span>Cardio fait</span></label></section><section class="carte"><h2>Comment était la séance ?</h2><div class="choix" role="group" aria-label="Ressenti">${['Facile', 'Bien', 'Dur'].map(r => `<button data-a="ressenti" data-r="${r}" aria-pressed="${e.ressenti === r}">${r}</button>`).join('')}</div></section><section class="carte"><h2><label for="note">Un mot pour Thomas</label></h2><textarea id="note" data-c="note" placeholder="Ce qui a été facile, difficile ou douloureux">${esc(e.note)}</textarea></section>${partageActif() ? '<p class="gris">Thomas verra cette séance dès qu’elle sera enregistrée.</p>' : '<button class="btn clair" data-a="bilan" data-id="encours">Envoyer mon bilan à Thomas</button>'}<button class="btn" data-a="enregistrer">Enregistrer la séance</button></div>`;
   },
   exercices() {
-    return haut('Exercices') + `<div class="corps"><label class="recherche">${ico(I.cherche)}<input id="recherche" type="search" placeholder="Machine ou muscle" aria-label="Chercher une machine ou un muscle" autocomplete="off" enterkeyhint="search"></label>${Object.entries(moi().seances).map(([l, L]) => `<div class="groupe"><p class="sec">Séance ${l}</p><section class="carte liste">${L.map(ligneExo).join('')}</section></div>`).join('')}<p id="rien" class="gris" hidden>Aucun exercice ne correspond.</p></div>`;
+    return haut('Exercices') + `<div class="corps"><label class="recherche">${ico(I.cherche)}<input id="recherche" type="search" placeholder="Machine ou muscle" aria-label="Chercher une machine ou un muscle" autocomplete="off" enterkeyhint="search"></label>${Object.entries(moi().seances).map(([l, L]) => `<div class="groupe"><p class="sec">Séance ${l}</p><section class="carte liste">${L.map(id => ligneExo(id)).join('')}</section></div>`).join('')}<p id="rien" class="gris" hidden>Aucun exercice ne correspond.</p>${credit}</div>`;
   },
   exo(id) {
     const x = P.exercices[id]; if (!x) return ecrans.exercices();
@@ -96,8 +104,10 @@ function video(x) {
 }
 const resume = t => t.length && t.every(s => s.kg === t[0].kg) ? `${fr(t[0].kg)} kg × ${t.map(s => s.reps).join(', ')}` : t.map(s => `${fr(s.kg)} kg × ${s.reps}`).join(', ');
 function contenuFiche(id) {
-  const x = exo(id), h = D.moi ? miennes().filter(s => s.sets[id]).slice(0, 6) : [];
-  return `${video(x)}<dl class="consignes">${[['À ressentir', x.ressentir], ['Réglage', x.reglage], ['Mouvement', x.mouvement], ['À éviter', x.eviter]].filter(q => q[1]).map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="champs"><label for="reglage">Mes réglages de machine</label><input class="champ" id="reglage" data-c="reglage" data-id="${id}" value="${esc(D.reglages[id])}" placeholder="Exemple : siège 4, dossier 2" autocomplete="off"></div>${h.length ? `<h3>Mes dernières séances</h3>${h.map(s => `<div class="res"><b>${jour(s.date)}</b><span>${resume(s.sets[id])}</span></div>`).join('')}` : ''}`;
+  const x = exo(id), h = D.moi ? miennes().filter(s => s.sets[id]).slice(0, 10) : [];
+  const technique = `${video(x)}<dl class="consignes">${[['À ressentir', x.ressentir], ['Réglage', x.reglage], ['Mouvement', x.mouvement], ['À éviter', x.eviter]].filter(q => q[1]).map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="champs"><label for="reglage">Mes réglages de machine</label><input class="champ" id="reglage" data-c="reglage" data-id="${id}" value="${esc(D.reglages[id])}" placeholder="Exemple : siège 4, dossier 2" autocomplete="off" maxlength="80"></div>`;
+  const histoire = h.length ? h.map(s => `<div class="res"><b>${jour(s.date)}</b><span>${resume(s.sets[id])}</span></div>`).join('') : '<p class="gris">Tes séances avec cette machine apparaîtront ici.</p>';
+  return `${demo(id)}<div class="volets" role="tablist" aria-label="${esc(x.nom)}"><button role="tab" id="t-tech" aria-controls="v-tech" aria-selected="true" data-a="volet">Technique</button><button role="tab" id="t-hist" aria-controls="v-hist" aria-selected="false" tabindex="-1" data-a="volet">Historique</button></div><div role="tabpanel" id="v-tech" aria-labelledby="t-tech" class="volet">${technique}</div><div role="tabpanel" id="v-hist" aria-labelledby="t-hist" class="volet" hidden>${histoire}</div>`;
 }
 
 function conseil(id) {
@@ -116,13 +126,14 @@ function carteExo(id) {
     const a = av[i], q = propose(id, i);
     return `<div class="serie ${s.ok ? 'faite' : ''}" data-x="${id}" data-n="${i}"><span class="num">${i + 1}</span>${a ? `<button class="av" data-a="recopier" aria-label="Recopier la dernière fois : ${fr(a.kg)} kilos, ${a.reps} répétitions">${fr(a.kg)} × ${a.reps}</button>` : '<span class="av">aucune</span>'}<input data-c="kg" inputmode="decimal" enterkeyhint="next" autocomplete="off" maxlength="6" value="${esc(s.kg)}" placeholder="${q.kg !== null ? fr(q.kg) : 'kg'}" aria-label="${esc(x.nom)}, série ${i + 1}, kilos"><input data-c="reps" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="3" value="${esc(s.reps)}" placeholder="${q.reps ?? 'reps'}" aria-label="${esc(x.nom)}, série ${i + 1}, répétitions"><button class="coche" data-a="cocher" aria-pressed="${!!s.ok}" aria-label="Valider la série ${i + 1}">${ico(I.check)}</button></div>`;
   }).join('');
-  return `<section class="carte exercice" id="x-${id}"><div class="tete"><div><h2>${esc(x.nom)}</h2><p class="gris">${esc(x.zone)}. Objectif : ${p.repsMin} à ${p.repsMax}</p><p class="gris reglages">${D.reglages[id] ? 'Réglages : ' + esc(D.reglages[id]) : ''}</p></div><button class="rond b" data-a="fiche" data-id="${id}" aria-label="Technique : ${esc(x.nom)}">${ico(I.aide)}</button></div>${conseil(id)}<div><div class="serie titres" aria-hidden="true"><span>Série</span><span>Dernière fois</span><span>Kilos</span><span>Reps</span><span></span></div>${rangs}</div><div class="senti" ${e.sets[id].every(s => s.ok) ? '' : 'hidden'}>${questionSenti(id)}</div></section>`;
+  return `<section class="carte exercice" id="x-${id}"><button class="entete" data-a="fiche" data-id="${id}" aria-label="Voir la technique : ${esc(x.nom)}">${vignette(id)}<span><b>${esc(x.nom)}</b><span class="gris">${esc(x.zone)}. Objectif : ${p.repsMin} à ${p.repsMax}</span></span>${ico(I.suite)}</button><input class="noteexo" data-c="reglage" data-id="${id}" value="${esc(D.reglages[id])}" placeholder="Ajoute tes réglages : siège, dossier…" aria-label="Mes réglages, ${esc(x.nom)}" autocomplete="off" maxlength="80"><p class="tempsrepos">${ico(I.montre)}Repos : ${dureeRepos(p.repos)}</p>${conseil(id)}<div><div class="serie titres" aria-hidden="true"><span>Série</span><span>Dernière fois</span><span>Kilos</span><span>Reps</span><span></span></div>${rangs}</div><div class="senti" ${e.sets[id].every(s => s.ok) ? '' : 'hidden'}>${questionSenti(id)}</div></section>`;
 }
 /* Met à jour ce qui dépend des séries sans redessiner l'écran : rien ne bouge sous le doigt. */
 function majSeance() {
   const e = D.encours; if (!e || !$('#avance')) return;
-  const min = Math.floor((Date.now() - new Date(e.date)) / 60000), t = `${min < 600 ? min + ' min, ' : ''}${pluriel(nbFaites(e), 'série')} sur ${nbTotal(e)}`;
-  if ($('#sous').textContent !== t) $('#sous').textContent = t;
+  const min = Math.floor((Date.now() - new Date(e.date)) / 60000), S = Object.values(e.sets), ecrire = (id, t) => { const q = $(id); if (q.textContent !== t) q.textContent = t; };
+  ecrire('#duree', min < 60 ? min + ' min' : min < 600 ? `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}` : '–');
+  ecrire('#faites', `${nbFaites(e)} sur ${nbTotal(e)}`); ecrire('#finis', `${S.filter(t => t.every(s => s.ok)).length} sur ${S.length}`);
   $('#avance').style.transform = `scaleX(${nbFaites(e) / nbTotal(e)})`;
 }
 function rangSuivant() {
@@ -202,7 +213,7 @@ function afficher(garderPosition) {
   if (change && feuille.open) cacherFeuille();
   const y = garderPosition ? scrollY : (nom === 'seance' || nom === 'exercices' ? positions[cle] || 0 : 0);
   const peindre = () => {
-    vue.innerHTML = ecrans[nom](arg);
+    vue.innerHTML = ecrans[nom](arg); document.body.dataset.ecran = nom;
     const o = [['accueil', 'Accueil', I.maison], ['exercices', 'Exercices', I.halt], ['historique', 'Historique', I.hist]];
     onglets.innerHTML = o.map(([k, t, d]) => `<a href="#${k}" ${k === nom ? 'aria-current="page"' : ''}>${ico(d)}${t}</a>`).join('');
     onglets.hidden = pourCoach || nom === 'choix' || nom === 'seance' || nom === 'fin';
@@ -323,6 +334,7 @@ const actions = {
   },
   fiche: b => { const x = exo(b.dataset.id); ouvrirFeuille('fiche', x.nom, contenuFiche(b.dataset.id), { sous: x.zone }); },
   fermerFeuille: () => fermerFeuille(),
+  volet: b => { b.parentNode.querySelectorAll('button').forEach(q => { const o = q === b; q.setAttribute('aria-selected', o); q.tabIndex = o ? 0 : -1; $('#' + q.getAttribute('aria-controls')).hidden = !o; }); },
   repos: () => { ouvrirFeuille('repos', 'Repose-toi', `<div class="grandrepos" data-tirer>${anneau()}<strong class="temps" role="timer"></strong></div><p class="centre">${esc(suiteTexte())}</p><div class="deux"><button class="btn sombre" data-a="moins">− 15 s</button><button class="btn sombre" data-a="plus">+ 15 s</button></div><button class="btn" data-a="passer">Passer le repos</button>`); dessinerRepos(); },
   senti: b => { D.encours.senti[b.dataset.id] = b.dataset.r; garder(); b.closest('.senti').innerHTML = questionSenti(b.dataset.id); },
   terminer: () => {
@@ -364,7 +376,7 @@ document.addEventListener('input', e => {
     e.target.classList.remove('manque'); s[c] = e.target.value;
     if (s.ok) { s.ok = false; r.classList.remove('faite'); $('.coche', r).setAttribute('aria-pressed', false); $('.senti', r.closest('.carte')).hidden = true; }
     majRangs(r.dataset.x);
-  } else if (c === 'reglage') { const id = e.target.dataset.id, q = $(`#x-${id} .reglages`); D.reglages[id] = e.target.value; if (q) q.textContent = e.target.value ? 'Réglages : ' + e.target.value : ''; }
+  } else if (c === 'reglage') { const id = e.target.dataset.id, q = $(`#x-${id} .noteexo`); D.reglages[id] = e.target.value; if (q && q !== e.target) q.value = e.target.value; }
   else if (c === 'note') D.encours.note = e.target.value;
   else if (c === 'cardio' || c === 'echauffement') D.encours[c] = e.target.checked;
   garder();
@@ -373,6 +385,7 @@ document.addEventListener('change', e => { if (e.target.id === 'fichier' && e.ta
 document.addEventListener('focusin', e => { if (e.target.matches('.serie input')) e.target.select(); });
 /* Clavier du téléphone : « suivant » passe aux répétitions, puis « OK » valide la série. */
 document.addEventListener('keydown', e => {
+  if (e.target.matches?.('.volets [role=tab]') && /^Arrow(Left|Right)$/.test(e.key)) { const q = e.target.nextElementSibling || e.target.previousElementSibling; q.focus(); q.click(); return; }
   if (e.key !== 'Enter' || !e.target.matches('.serie input')) return;
   e.preventDefault(); const g = e.target.closest('.serie');
   if (e.target.dataset.c === 'kg') g.querySelectorAll('input')[1].focus(); else if (!D.encours.sets[g.dataset.x][+g.dataset.n].ok) cocher(g);

@@ -8,3 +8,7 @@ Carnet de musculation installable sur téléphone.
 - `sw.js` : augmenter `VERSION` à chaque mise à jour du code.
 
 Les notes restent sur chaque téléphone, sauf si la personne active le partage avec son code. Les codes ne sont jamais dans ce dépôt. Ce dépôt est public : n'y écrire aucune information personnelle ou de santé.
+
+## Dessins
+
+Les dessins du dossier `dessins/` viennent de RepDB : Exercise data by [RepDB (repdb.co)](https://repdb.co). Ils ont été redimensionnés. Leur licence permet de les utiliser dans l'appli avec cette mention, mais pas de les redistribuer comme collection.

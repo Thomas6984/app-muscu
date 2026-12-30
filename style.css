@@ -161,8 +161,64 @@ button.av:active{background:var(--fond)}
 .btn,.rond,.coche{transition:transform .16s var(--sortie),background-color .2s,color .2s}
 .rond:active{transform:scale(.95)}
 @media(max-width:359px){#repos{gap:6px;padding-inline:12px}#repos button{padding:0 9px;font-size:14px}#repos strong{font-size:26px}}
+/* dessins des machines */
+.vignette{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;background:#d9f2fd;box-shadow:inset 0 0 0 1px rgb(20 23 31/.08)}
+.vignette.vide{display:grid;place-items:center;background:var(--bleu-clair);color:var(--bleu-texte)}
+.liste>*{min-height:76px;justify-content:flex-start}
+.nomexo{flex:1;min-width:0}
+.machines{display:grid;margin:0 -16px -8px}
+.machines button{display:flex;align-items:center;gap:14px;min-height:76px;padding:8px 16px;text-align:left}
+.machines button+button{border-top:1px solid var(--trait)}
+.machines button:active,.liste>button:active{background:var(--fond)}
+.machines b{display:block;font-weight:600}
+.machines span span{color:var(--gris);font-size:14px}
+.machines svg{flex:none;width:20px;color:var(--gris)}
+.demo{margin:0 -20px}
+.demo>div{position:relative;aspect-ratio:1/.86;max-height:46dvh;width:100%;overflow:hidden;background:#d9f2fd}
+.demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.demo img+img{animation:geste 3.2s ease-in-out infinite}
+@keyframes geste{0%,32%{opacity:0}46%,82%{opacity:1}96%,100%{opacity:0}}
+.demo figcaption{padding:10px 20px 0;color:var(--gris);font-size:14px}
+[data-ecran=exo] .demo{margin:-16px -16px 0}
+[data-ecran=exo] .demo>div{border-radius:16px 16px 0 0}
+[data-ecran=exo] .demo figcaption{padding-inline:16px}
+.volets{display:grid;grid-template-columns:1fr 1fr;margin:0 -20px;border-bottom:1px solid var(--trait)}
+.volets button{min-height:50px;color:var(--gris);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
+.volets [aria-selected=true]{color:var(--bleu-texte);border-color:var(--bleu-texte)}
+[data-ecran=exo] .volets{margin:0 -16px}
+.volet{display:grid;gap:14px}
+.volet[hidden]{display:none}
+.credit{font-size:13px;color:var(--gris);text-align:center}
+.credit a{color:inherit;display:inline-block;padding:8px 0}
+/* séance pleine largeur */
+[data-ecran=seance]{background:var(--surface)}
+[data-ecran=seance] .corps{gap:0;padding:0}
+[data-ecran=seance] .corps>.carte{border-radius:0;border-bottom:8px solid var(--fond)}
+[data-ecran=seance] .corps>.btn{margin:14px 16px 0;width:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 16px 12px;border-bottom:1px solid var(--trait)}
+.stats span{display:block;color:var(--gris);font-size:13px}
+.stats b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.stats div:first-child b{color:var(--bleu-texte)}
+.exercice{gap:8px;padding:18px 16px 14px}
+.entete{display:flex;align-items:center;gap:14px;text-align:left;min-height:56px}
+.entete>span:not(.vignette){flex:1;min-width:0}
+.entete b{display:block;font-size:19px;line-height:1.25;color:var(--bleu-texte)}
+.entete .gris{font-size:14px}
+.entete>svg{flex:none;width:20px;color:var(--gris)}
+.entete:active{opacity:.6}
+.noteexo{width:100%;min-height:44px;padding:0;border:0;border-radius:0;background:none;font-size:16px}
+.noteexo::placeholder{color:var(--gris)}
+.noteexo:focus{outline:0;box-shadow:0 2px 0 var(--bleu-texte)}
+.tempsrepos{display:flex;align-items:center;gap:8px;color:var(--bleu-texte);font-weight:500;font-size:15px;margin-bottom:4px}
+.tempsrepos svg{width:20px;height:20px}
+.exercice .serie{margin:0 -16px;padding:5px 16px;border-radius:0}
+.exercice .serie+.serie{margin-top:0}
+.exercice .serie:not(.titres,.faite,.suivante):nth-child(odd){background:color-mix(in srgb,var(--fond) 60%,transparent)}
+.exercice .serie:not(.suivante) input:not(:focus){background:transparent}
+.exercice .serie:not(.suivante,.faite) .coche{background:var(--trait)}
+.exercice .senti{padding-top:8px}
 ::view-transition-old(root){animation:sort .14s ease-out both}
 ::view-transition-new(root){animation:entre .24s ease-out both}
 @keyframes sort{to{opacity:0}}
 @keyframes entre{from{opacity:0;transform:translateX(var(--sens,18px))}}
-@media(prefers-reduced-motion:reduce){*,::backdrop,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.demo>div{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:2/1}.demo img{position:static}*,::backdrop,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
