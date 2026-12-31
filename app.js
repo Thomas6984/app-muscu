@@ -24,6 +24,10 @@ const fr = n => String(n).replace('.', ',');
 const ANCIENS = { 'incline-barre': 'Développé incliné barre', 'curl-pupitre': 'Curl pupitre barre', 'incline-halteres': 'Développé incliné haltères', elevations: 'Élévations latérales machine', incline: 'Développé incliné machine', biceps: 'Biceps à la poulie' }; /* noms des exercices retirés, pour les séances déjà notées */
 const exo = id => P.exercices[id] || BIBLIO[id] || { nom: ANCIENS[id] || id, zone: '' };
 const moi = () => P.profils[D.moi];
+const CLE_THEME = 'muscu:theme'; // lu aussi dans index.html, avant l'affichage
+const theme = () => { try { const t = localStorage.getItem(CLE_THEME); return t === 'clair' || t === 'sombre' ? t : 'auto'; } catch (e) { return document.documentElement.dataset.theme || 'auto'; } };
+function couleurBarre() { const c = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim(); document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = c; }); }
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', couleurBarre); couleurBarre();
 const miennes = () => D.seances.filter(s => s.qui === D.moi).sort((a, b) => a.date < b.date ? 1 : -1);
 const derniere = id => miennes().find(s => s.sets[id] && s.sets[id].length)?.sets[id] || [];
 function prochaine() {
@@ -59,18 +63,23 @@ const vignette = (id, cl = '') => aDessin(id) ? `<img class="vignette ${cl}" src
 const demo = id => aDessin(id) ? `<figure class="demo ${FIXES.includes(id) ? 'fixe' : ''}"><div role="img" aria-label="${esc(exo(id).nom)}${id === 'velo-tapis' ? '' : ' : position de départ, puis position d’arrivée'}"><img src="dessins/${id}-1.webp" alt="" width="480" height="480"><img src="dessins/${id}-2.webp" alt="" width="480" height="480"></div>${NOTES_DESSIN[id] ? `<figcaption>${NOTES_DESSIN[id]}</figcaption>` : ''}</figure>` : '';
 const credit = '<p class="credit">Dessins : <a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>';
 const dureeRepos = s => s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ' ' + s % 60 : ''}`;
-Object.assign(I, { montre: 'M12 9v4l2.5 1.5M9 2h6M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0z', aide: 'M12 17v-5M12 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', cherche: 'M20 20l-4.5-4.5M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z', bas: 'M6 9l6 6 6-6' });
+Object.assign(I, { regler: 'M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5',montre: 'M12 9v4l2.5 1.5M9 2h6M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0z', aide: 'M12 17v-5M12 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', cherche: 'M20 20l-4.5-4.5M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z', bas: 'M6 9l6 6 6-6' });
 /* Échauffement et cardio : le texte vient du profil, la fiche et la vidéo des exercices « rameur » et « velo-tapis ». */
 const autour = (c, p) => { const [id, titre] = c === 'cardio' ? ['velo-tapis', 'Cardio'] : ['rameur', 'Échauffement']; return p[c] ? { id, titre, texte: p[c] } : null; };
 const ligneAutour = (c, p) => { const q = autour(c, p); return q ? ligneExo(q.id, q.texte, q.titre) : ''; };
 const carteAutour = (c, p) => { const q = autour(c, p); return q ? `<section class="carte exercice autour"><button class="entete" data-a="fiche" data-id="${q.id}" aria-label="Voir la technique : ${esc(exo(q.id).nom)}">${vignette(q.id)}<span><b>${q.titre}</b><span class="gris">${esc(q.texte)}</span></span>${ico(I.suite)}</button><label class="case"><input type="checkbox" data-c="${c}" ${D.encours[c] ? 'checked' : ''}><span>${q.titre} fait</span></label></section>` : ''; };
 const ecrans = {
   choix() {
-    return haut('Bienvenue', { logo: 1 }) + `<div class="corps"><p>À qui est ce téléphone ? Tes kilos et tes répétitions seront enregistrés ici.</p>${Object.entries(P.profils).map(([k, p]) => `<button class="carte profil" data-a="moi" data-k="${k}"><span class="initiale">${esc(p.nom[0])}</span><b>${esc(p.nom)}</b>${ico(I.suite)}</button>`).join('')}<button class="carte profil" data-a="entreeCoach"><span class="initiale">T</span><span><b>Thomas</b><span class="gris">Espace coach</span></span>${ico(I.suite)}</button></div>`;
+    const deja = vueCoach() || moi();
+    return haut(deja ? 'Changer de profil' : 'Bienvenue', deja ? { retour: 'parametres' } : { logo: 1 }) + `<div class="corps"><p>À qui est ce téléphone ? Tes kilos et tes répétitions seront enregistrés ici.</p>${Object.entries(P.profils).map(([k, p]) => `<button class="carte profil" data-a="moi" data-k="${k}"><span class="initiale">${esc(p.nom[0])}</span><b>${esc(p.nom)}</b>${ico(I.suite)}</button>`).join('')}<button class="carte profil" data-a="entreeCoach"><span class="initiale">T</span><span><b>Thomas</b><span class="gris">Espace coach</span></span>${ico(I.suite)}</button></div>`;
   },
   accueil() {
     const ordre = Object.keys(P.profils).sort((a, b) => (b === D.moi) - (a === D.moi));
-    return haut('Muscu', { logo: 1 }) + `<div class="corps">${C.coach ? `<section class="carte mot"><small>Mode coach</small><p>Tu vois l’appli comme ${esc(moi().nom)}. Ce que tu notes ici reste sur ton téléphone.</p><button class="btn" data-a="aller" data-vers="coach">Revenir à l’espace coach</button></section>` : ''}${D.encours ? `<section class="carte"><h2>Séance ${esc(D.encours.seance)} en cours</h2><p class="gris">${pluriel(nbFaites(D.encours), 'série')} sur ${nbTotal(D.encours)}</p><button class="btn" data-a="aller" data-vers="seance">Reprendre</button></section>` : ''}${ordre.map(k => { const p = P.profils[k], a = k === D.moi; return `<button class="carte profil" data-a="aller" data-vers="profil-${k}"><span class="initiale">${esc(p.nom[0])}</span><span><b>${esc(p.nom)}</b><span class="gris">${a ? (p.actif ? 'Prochaine séance : ' + prochaine() : esc(p.mot.titre)) : 'Voir son programme'}</span></span>${ico(I.suite)}</button>`; }).join('')}${partage()}${installer()}<button class="btn nu" data-a="changer">${C.coach ? 'Quitter l’espace de ' + esc(moi().nom) : `Ce téléphone est celui de ${esc(moi().nom)}. Changer`}</button>${API && !C.coach ? '<button class="btn nu" data-a="aller" data-vers="coach">Espace coach</button>' : ''}</div>`;
+    return haut('Muscu', { logo: 1 }) + `<div class="corps">${C.coach ? `<section class="carte mot"><small>Mode coach</small><p>Tu vois l’appli comme ${esc(moi().nom)}. Ce que tu notes ici reste sur ton téléphone.</p><button class="btn" data-a="aller" data-vers="coach">Revenir à l’espace coach</button></section>` : ''}${D.encours ? `<section class="carte"><h2>Séance ${esc(D.encours.seance)} en cours</h2><p class="gris">${pluriel(nbFaites(D.encours), 'série')} sur ${nbTotal(D.encours)}</p><button class="btn" data-a="aller" data-vers="seance">Reprendre</button></section>` : ''}${ordre.map(k => { const p = P.profils[k], a = k === D.moi; return `<button class="carte profil" data-a="aller" data-vers="profil-${k}"><span class="initiale">${esc(p.nom[0])}</span><span><b>${esc(p.nom)}</b><span class="gris">${a ? (p.actif ? 'Prochaine séance : ' + prochaine() : esc(p.mot.titre)) : 'Voir son programme'}</span></span>${ico(I.suite)}</button>`; }).join('')}${partageActif() ? '' : partage()}${installer()}</div>`;
+  },
+  parametres() {
+    const c = vueCoach(), nom = c ? 'Thomas' : moi().nom, t = theme();
+    return haut('Paramètres') + `<div class="corps${c ? ' avecbarre' : ''}"><section class="carte"><h2>Profil</h2><div class="tete qui"><span class="initiale">${esc(nom[0])}</span><div><b>${esc(nom)}</b><p class="gris">${c ? 'Coach' : 'Ses séances sont notées sur ce téléphone'}</p></div></div><button class="btn clair" data-a="changer">Changer de profil</button></section><section class="carte"><h2 id="app">Apparence</h2><div class="choix" role="group" aria-labelledby="app">${[['clair', 'Clair'], ['sombre', 'Sombre'], ['auto', 'Auto']].map(([k, n]) => `<button data-a="theme" data-k="${k}" aria-pressed="${t === k}">${n}</button>`).join('')}</div><p class="gris">Auto suit le réglage de ton téléphone.</p></section>${c ? '' : partage()}${installer()}${acces() ? '<button class="btn danger" data-a="sortirCoach">Se déconnecter de l’espace coach</button>' : ''}</div>`;
   },
   profil(k) {
     const p = P.profils[k]; if (!p) return ecrans.accueil();
@@ -212,7 +221,9 @@ function afficher(garderPosition) {
   if (!P) return;
   let [nom, arg] = route();
   let pourCoach = ['coach', 'suivi', 'reglerprofil', 'reglerexos', 'reglerexo', 'github'].includes(nom);
-  if (!pourCoach && (!D.moi || !P.profils[D.moi])) { nom = C.coach ? 'coach' : 'choix'; pourCoach = !!C.coach; }
+  // Le profil choisi est retenu : on ne repose la question que si aucun n'est enregistré.
+  if (!pourCoach && !['choix', 'parametres'].includes(nom) && vueCoach()) { nom = 'coach'; pourCoach = true; }
+  if (!pourCoach && !vueCoach() && !moi()) nom = 'choix';
   if (!Object.hasOwn(ecrans, nom)) nom = 'accueil';
   if ((nom === 'seance' || nom === 'fin') && !D.encours) nom = 'accueil';
   const cle = nom + (arg || ''), change = cle !== courant;
@@ -221,9 +232,11 @@ function afficher(garderPosition) {
   const y = garderPosition ? scrollY : (nom === 'seance' || nom === 'exercices' ? positions[cle] || 0 : 0);
   const peindre = () => {
     vue.innerHTML = ecrans[nom](arg); document.body.dataset.ecran = nom;
-    const o = [['accueil', 'Accueil', I.maison], ['exercices', 'Exercices', I.halt], ['historique', 'Historique', I.hist]];
+    const o = [['accueil', 'Accueil', I.maison], ['exercices', 'Exercices', I.halt], ['historique', 'Historique', I.hist], ['parametres', 'Paramètres', I.regler]];
+    if (vueCoach()) o.splice(0, 3, ['coach', 'Clientes', I.maison], ['reglerexos', 'Exercices', I.halt]);
+    onglets.style.gridTemplateColumns = `repeat(${o.length},1fr)`;
     onglets.innerHTML = o.map(([k, t, d]) => `<a href="#${k}" ${k === nom ? 'aria-current="page"' : ''}>${ico(d)}${t}</a>`).join('');
-    onglets.hidden = pourCoach || nom === 'choix' || nom === 'seance' || nom === 'fin';
+    onglets.hidden = (pourCoach && !(vueCoach() && (nom === 'coach' || nom === 'reglerexos'))) || nom === 'choix' || nom === 'seance' || nom === 'fin';
     scrollTo(0, y); courant = cle; document.title = ($('h1')?.textContent || 'Muscu');
     if (nom === 'seance' && D.encours) majRangs();
     dessinerRepos(); veille();
@@ -330,8 +343,9 @@ function cocher(rang) {
 const actions = {
   aller: b => aller(b.dataset.vers),
   retour: b => { if (pile > 0) { pile--; history.back(); } else location.replace('#' + b.dataset.vers); },
-  moi: b => { D.moi = b.dataset.k; garder(); location.replace('#accueil'); afficher(); },
-  changer: () => demander('Changer de personne ?', D.encours ? 'Termine ou abandonne d’abord la séance en cours.' : 'Les notes déjà enregistrées sur ce téléphone sont conservées.', D.encours ? [{ nom: 'D’accord' }] : [{ nom: 'Changer', faire: () => { D.moi = null; garder(); afficher(); } }, { nom: 'Annuler', style: 'nu' }]),
+  theme: b => { const k = b.dataset.k, r = document.documentElement; try { k === 'auto' ? localStorage.removeItem(CLE_THEME) : localStorage.setItem(CLE_THEME, k); } catch (e) { /* gardé jusqu'à la fermeture */ } if (k === 'auto') delete r.dataset.theme; else r.dataset.theme = k; couleurBarre(); b.parentNode.querySelectorAll('button').forEach(q => q.setAttribute('aria-pressed', q === b)); },
+  moi: b => { D.moi = b.dataset.k; if (API) C.role = null; else C.coach = false; garderCoach(); garder(); location.replace('#accueil'); afficher(); },
+  changer: () => D.encours ? demander('Une séance est en cours', 'Termine-la ou abandonne-la avant de changer de profil.', [{ nom: 'D’accord' }]) : aller('choix'),
   commencer: b => commencer(b.dataset.l),
   cocher: b => cocher(b.closest('.serie')),
   recopier: b => {

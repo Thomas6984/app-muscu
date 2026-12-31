@@ -1,6 +1,8 @@
 @font-face{font-family:Lexend;src:url(polices/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--surface:#fff;--fond:#f1f3f6;--texte:#14171f;--gris:#5d6472;--trait:#dfe3ea;--bleu:#2257e7;--bleu-texte:#2257e7;--bleu-clair:#e6edff;--vert:#16804a;--vert-clair:#ddf5e6;--rouge:#b3261e;--barre:#14171f;--sortie:cubic-bezier(.23,1,.32,1);--tiroir:cubic-bezier(.32,.72,0,1);--ombre:0 10px 30px rgb(20 25 40/.14)}
-@media(prefers-color-scheme:dark){:root{--surface:#1a1e27;--fond:#0f1218;--texte:#f1f3f7;--gris:#a5adbd;--trait:#2e3442;--bleu:#2f63ee;--bleu-texte:#9db9ff;--bleu-clair:#222d4b;--vert:#1b8a50;--vert-clair:#17382a;--rouge:#ff9a90;--barre:#262c39;--ombre:0 10px 30px rgb(0 0 0/.45)}}
+:root[data-theme=clair]{color-scheme:light}
+:root[data-theme=sombre]{color-scheme:dark;--surface:#1a1e27;--fond:#0f1218;--texte:#f1f3f7;--gris:#a5adbd;--trait:#2e3442;--bleu:#2f63ee;--bleu-texte:#9db9ff;--bleu-clair:#222d4b;--vert:#1b8a50;--vert-clair:#17382a;--rouge:#ff9a90;--barre:#262c39;--ombre:0 10px 30px rgb(0 0 0/.45)}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--surface:#1a1e27;--fond:#0f1218;--texte:#f1f3f7;--gris:#a5adbd;--trait:#2e3442;--bleu:#2f63ee;--bleu-texte:#9db9ff;--bleu-clair:#222d4b;--vert:#1b8a50;--vert-clair:#17382a;--rouge:#ff9a90;--barre:#262c39;--ombre:0 10px 30px rgb(0 0 0/.45)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.45 Lexend,system-ui,sans-serif;min-height:100dvh}
@@ -226,6 +228,9 @@ button.av:active{background:var(--fond)}
 #feuille .recherche{background:var(--fond);position:sticky;top:0;z-index:2}
 #feuille .groupe{margin-top:14px}
 #feuille .liste{padding-inline:0;box-shadow:none}
+.qui{justify-content:flex-start;align-items:center;gap:14px}
+body:has(#onglets:not([hidden])) .publier{bottom:calc(71px + env(safe-area-inset-bottom));padding-bottom:12px}
+body:has(#onglets:not([hidden])) .avecbarre{padding-bottom:180px}
 ::view-transition-old(root){animation:sort .14s ease-out both}
 ::view-transition-new(root){animation:entre .24s ease-out both}
 @keyframes sort{to{opacity:0}}

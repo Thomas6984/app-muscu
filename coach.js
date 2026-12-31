@@ -101,6 +101,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
 /* ---------- espace coach ---------- */
 const garderCoach = () => stocker(CLE_COACH, C);
 const B = () => C.brouillon || P;
+const vueCoach = () => API ? !!C.code && C.role === 'coach' : !!C.coach && !D.moi; // ce téléphone est celui du coach
 const acces = () => API ? !!C.code : !!C.coach;
 function modifier(f) { if (!C.brouillon) { C.brouillon = copie(P); C.base = JSON.stringify(P); } f(C.brouillon); garderCoach(); const b = $('#publier'); if (b) b.hidden = false; }
 const barrePublier = () => `<div id="publier" class="publier" ${C.brouillon ? '' : 'hidden'}><button class="btn nu" data-a="annulerBrouillon">Annuler</button><button class="btn" data-a="publier">Publier</button></div>`;
@@ -112,7 +113,7 @@ Object.assign(ecrans, {
   coach() {
     if (!API && !C.coach) return ecrans.choix();
     if (API && !C.code) return haut('Espace coach', { retour: 'accueil' }) + '<div class="corps"><section class="carte"><h2>Réservé à Thomas</h2><label class="gris" for="codecoach">Code coach</label><input class="champ code" id="codecoach" type="password" autocomplete="off" autocapitalize="characters" maxlength="12"><button class="btn" data-a="entrerCoach">Entrer</button></section></div>';
-    return haut('Espace coach', API ? { retour: 'accueil', droite: '<button class="btn court clair" data-a="actualiser">Actualiser</button>' } : { logo: 1 }) + `<div class="corps avecbarre">${API && !recues ? attente() : ''}${Object.entries(B().profils).map(([k, p]) => { const L = seancesDe(k), d = L[0]; return `<section class="carte"><h2>${esc(p.nom)}</h2><p class="gris">${p.actif ? 'Séances ouvertes' : 'Séances fermées'}${recues ? `. ${d ? `${pluriel(L.length, 'séance')} reçue${L.length > 1 ? 's' : ''}, la dernière ${jour(d.date).toLowerCase()}` : 'Aucune séance reçue'}` : ''}</p>${API ? `<button class="btn" data-a="aller" data-vers="suivi-${k}">Voir ses séances</button>` : ''}<button class="btn ${API ? 'clair' : ''}" data-a="aller" data-vers="reglerprofil-${k}">Modifier son programme</button>${C.coach ? `<button class="btn clair" data-a="voirComme" data-k="${k}">Voir l’appli comme elle</button>` : ''}</section>`; }).join('')}<section class="carte"><h2>Exercices et vidéos</h2><p class="gris">Consignes, liens YouTube et nouveaux exercices.</p><button class="btn clair" data-a="aller" data-vers="reglerexos">Modifier les exercices</button></section>${API ? '' : `<section class="carte"><h2>Publication</h2><p class="gris">${relire(CLE_GITHUB) ? 'Publication directe activée : tes changements arrivent sur leurs téléphones en quelques minutes.' : 'Active la publication directe une seule fois, et tes changements partiront d’ici.'}</p><button class="btn clair" data-a="aller" data-vers="github">${relire(CLE_GITHUB) ? 'Gérer l’accès' : 'Activer la publication directe'}</button></section>${installer()}`}<button class="btn nu" data-a="sortirCoach">Quitter l’espace coach sur cet appareil</button></div>${barrePublier()}`;
+    return haut('Espace coach', { logo: 1, droite: API ? '<button class="btn court clair" data-a="actualiser">Actualiser</button>' : '' }) + `<div class="corps avecbarre">${API && !recues ? attente() : ''}${Object.entries(B().profils).map(([k, p]) => { const L = seancesDe(k), d = L[0]; return `<section class="carte"><h2>${esc(p.nom)}</h2><p class="gris">${p.actif ? 'Séances ouvertes' : 'Séances fermées'}${recues ? `. ${d ? `${pluriel(L.length, 'séance')} reçue${L.length > 1 ? 's' : ''}, la dernière ${jour(d.date).toLowerCase()}` : 'Aucune séance reçue'}` : ''}</p>${API ? `<button class="btn" data-a="aller" data-vers="suivi-${k}">Voir ses séances</button>` : ''}<button class="btn ${API ? 'clair' : ''}" data-a="aller" data-vers="reglerprofil-${k}">Modifier son programme</button>${C.coach ? `<button class="btn clair" data-a="voirComme" data-k="${k}">Voir l’appli comme elle</button>` : ''}</section>`; }).join('')}<section class="carte"><h2>Exercices et vidéos</h2><p class="gris">Consignes, liens YouTube et nouveaux exercices.</p><button class="btn clair" data-a="aller" data-vers="reglerexos">Modifier les exercices</button></section>${API ? '' : `<section class="carte"><h2>Publication</h2><p class="gris">${relire(CLE_GITHUB) ? 'Publication directe activée : tes changements arrivent sur leurs téléphones en quelques minutes.' : 'Active la publication directe une seule fois, et tes changements partiront d’ici.'}</p><button class="btn clair" data-a="aller" data-vers="github">${relire(CLE_GITHUB) ? 'Gérer l’accès' : 'Activer la publication directe'}</button></section>${installer()}`}</div>${barrePublier()}`;
   },
   suivi(k) {
     const p = B().profils[k]; if (!p || !acces()) return ecrans.coach();
@@ -209,7 +210,7 @@ Object.assign(actions, {
     let ok = false;
     try { ok = (await api({ action: 'entrer', code })).qui === 'coach'; dire(ok ? 'Bienvenue.' : 'Ce code n’est pas celui du coach.'); }
     catch (e) { dire(raison(e)); } finally { occupe = false; }
-    if (ok) { C.code = code; garderCoach(); afficher(); actualiser(); }
+    if (ok) { C.code = code; C.role = 'coach'; garderCoach(); afficher(); actualiser(); }
   },
   sortirCoach: () => demander('Quitter l’espace coach ?', C.brouillon ? 'Tes modifications non publiées seront perdues.' : API ? 'Il faudra saisir ton code pour y revenir.' : 'La publication directe sera aussi retirée de cet appareil.', [{ nom: 'Rester' }, { nom: 'Quitter', style: 'danger', faire: () => { C = { code: null, brouillon: null, base: null, coach: false }; recues = null; stocker(CLE_COACH, null); stocker(CLE_GITHUB, null); if (!API) { D.moi = null; garder(); } location.replace('#accueil'); afficher(); } }]),
   actualiser: () => { dire('Actualisation…'); actualiser(); },
@@ -222,7 +223,7 @@ Object.assign(actions, {
     if (!API && !relire(CLE_GITHUB)) return demander('Comment publier ?', 'Active la publication directe une fois pour toutes, ou copie tes changements et colle-les dans ta conversation avec Claude.', [{ nom: 'Activer la publication directe', faire: () => aller('github') }, { nom: 'Copier pour Claude', style: 'clair', faire: () => copierProgramme(p) }, { nom: 'Plus tard', style: 'nu' }]);
     mettreEnLigne(p);
   },
-  entreeCoach: () => { if (!API) { C.coach = true; garderCoach(); } aller('coach'); if (!API) afficher(); },
+  entreeCoach: () => { if (API) { if (C.code) C.role = 'coach'; } else { C.coach = true; D.moi = null; garder(); } garderCoach(); location.replace('#coach'); afficher(); if (API && C.code && !recues) actualiser(); },
   voirComme: b => {
     const k = b.dataset.k, go = () => { D.moi = k; D.encours = null; garder(); aller('accueil'); afficher(); };
     if (D.encours && D.encours.qui !== k) demander('Une séance d’essai est en cours', 'Elle sera effacée si tu changes de personne.', [{ nom: 'La garder' }, { nom: 'L’effacer et continuer', style: 'danger', faire: go }]);
@@ -289,7 +290,7 @@ document.addEventListener('keydown', e => {
 /* ---------- démarrage ---------- */
 (async () => {
   lire();
-  D.aSupprimer ??= []; const k = relire(CLE_COACH); if (k && typeof k === 'object') C = { code: k.code || null, brouillon: k.brouillon || null, base: k.base || null, coach: k.coach === true };
+  D.aSupprimer ??= []; const k = relire(CLE_COACH); if (k && typeof k === 'object') C = { code: k.code || null, brouillon: k.brouillon || null, base: k.base || null, coach: k.coach === true, role: k.role ?? (k.code && !D.moi ? 'coach' : null) };
   const charger = async f => { const r = await fetch(f, { cache: 'no-cache' }); if (!r.ok) throw 0; return r.json(); };
   try { P = await charger('programme.json'); }
   catch (e) { vue.innerHTML = '<div class="corps"><section class="carte"><h2>Le programme ne se charge pas</h2><p>Vérifie ta connexion, puis réessaie.</p><button class="btn" onclick="location.reload()">Réessayer</button></section></div>'; return; }

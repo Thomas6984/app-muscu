@@ -10,10 +10,11 @@
 <meta name="theme-color" content="#1a1e27" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Muscu">
+<script>try { const t = localStorage.getItem('muscu:theme'); if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t; } catch (e) { /* réglage du téléphone */ }</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon-2.png">
 <link rel="icon" href="icones/icone-192.png">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <main id="vue" tabindex="-1"><p class="attente">Chargement…</p></main>
@@ -22,7 +23,7 @@
 <dialog id="feuille" aria-labelledby="ftitre"></dialog>
 <dialog id="dialogue"></dialog>
 <div id="info" role="status" aria-live="polite"></div>
-<script src="app.js?v=13"></script>
-<script src="coach.js?v=13"></script>
+<script src="app.js?v=14"></script>
+<script src="coach.js?v=14"></script>
 </body>
 </html>
