@@ -231,6 +231,10 @@ button.av:active{background:var(--fond)}
 .qui{justify-content:flex-start;align-items:center;gap:14px}
 body:has(#onglets:not([hidden])) .publier{bottom:calc(71px + env(safe-area-inset-bottom));padding-bottom:12px}
 body:has(#onglets:not([hidden])) .avecbarre{padding-bottom:180px}
+.dose{flex:1;min-width:0;min-height:56px;padding:6px 0;text-align:left}
+.dose b{display:block;font-weight:500}
+.ordre .dose span{font-size:14px;font-weight:400;color:var(--gris)}
+.ordre .dose .perso{color:var(--bleu-texte);font-weight:600}
 ::view-transition-old(root){animation:sort .14s ease-out both}
 ::view-transition-new(root){animation:entre .24s ease-out both}
 @keyframes sort{to{opacity:0}}

@@ -24,6 +24,9 @@ const fr = n => String(n).replace('.', ',');
 const ANCIENS = { 'incline-barre': 'Développé incliné barre', 'curl-pupitre': 'Curl pupitre barre', 'incline-halteres': 'Développé incliné haltères', elevations: 'Élévations latérales machine', incline: 'Développé incliné machine', biceps: 'Biceps à la poulie' }; /* noms des exercices retirés, pour les séances déjà notées */
 const exo = id => P.exercices[id] || BIBLIO[id] || { nom: ANCIENS[id] || id, zone: '' };
 const moi = () => P.profils[D.moi];
+/* Objectif d'un exercice : le réglage général du profil, sauf ce que Thomas a précisé pour cet exercice. */
+function dose(p, id) { const o = p.doses?.[id] || {}; return Object.fromEntries(['series', 'repsMin', 'repsMax', 'repos'].map(c => [c, nombre(o[c]) ?? nombre(p[c])])); }
+const fourchette = q => q.repsMin === q.repsMax ? `${q.repsMax}` : `${q.repsMin} à ${q.repsMax}`;
 const CLE_THEME = 'muscu:theme'; // lu aussi dans index.html, avant l'affichage
 const theme = () => { try { const t = localStorage.getItem(CLE_THEME); return t === 'clair' || t === 'sombre' ? t : 'auto'; } catch (e) { return document.documentElement.dataset.theme || 'auto'; } };
 function couleurBarre() { const c = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim(); document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = c; }); }
@@ -84,7 +87,7 @@ const ecrans = {
   profil(k) {
     const p = P.profils[k]; if (!p) return ecrans.accueil();
     const a = k === D.moi, suite = a && p.actif ? prochaine() : null;
-    const s = Object.entries(p.seances).map(([l, L]) => `<section class="carte programme"><div class="tete"><div><h2>Séance ${l}</h2><p class="gris">${pluriel(L.length, 'exercice')}${l === suite ? '. La prochaine' : ''}</p></div></div>${a && p.actif ? `<button class="btn ${l === suite ? '' : 'clair'}" data-a="commencer" data-l="${l}">Commencer la séance ${l}</button>` : ''}<div class="machines">${ligneAutour('echauffement', p)}${L.map(id => ligneExo(id, p.actif ? `${pluriel(p.series, 'série')}, ${p.repsMin} à ${p.repsMax} répétitions` : exo(id).zone)).join('')}${ligneAutour('cardio', p)}</div></section>`).join('');
+    const s = Object.entries(p.seances).map(([l, L]) => `<section class="carte programme"><div class="tete"><div><h2>Séance ${l}</h2><p class="gris">${pluriel(L.length, 'exercice')}${l === suite ? '. La prochaine' : ''}</p></div></div>${a && p.actif ? `<button class="btn ${l === suite ? '' : 'clair'}" data-a="commencer" data-l="${l}">Commencer la séance ${l}</button>` : ''}<div class="machines">${ligneAutour('echauffement', p)}${L.map(id => ligneExo(id, p.actif ? (q => `${pluriel(q.series, 'série')}, ${fourchette(q)} répétitions`)(dose(p, id)) : exo(id).zone)).join('')}${ligneAutour('cardio', p)}</div></section>`).join('');
     return haut(p.nom, { retour: 'accueil' }) + `<div class="corps">${mot(p)}${p.actif ? '' : '<button class="btn" data-a="aller" data-vers="exercices">Découvrir les machines</button>'}${s}${credit}</div>`;
   },
   seance() {
@@ -127,7 +130,7 @@ function contenuFiche(id) {
 }
 
 function conseil(id) {
-  const p = moi(), d = derniere(id);
+  const p = dose(moi(), id), d = derniere(id);
   if (d.length < p.series || !d.every(s => s.reps >= p.repsMax && s.kg === d[0].kg)) return '';
   return `<p class="conseil">La dernière fois, tu as fait ${p.repsMax} répétitions partout. Si le mouvement est bien maîtrisé, ajoute un cran.</p>`;
 }
@@ -137,12 +140,12 @@ function propose(id, i) {
   return { kg: k ? nombre(k.kg) : a?.kg ?? null, reps: a?.reps ?? (r ? nombre(r.reps) : null) };
 }
 function carteExo(id) {
-  const e = D.encours, p = moi(), x = exo(id), av = derniere(id);
+  const e = D.encours, q0 = dose(moi(), id), x = exo(id), av = derniere(id);
   const rangs = e.sets[id].map((s, i) => {
     const a = av[i], q = propose(id, i);
     return `<div class="serie ${s.ok ? 'faite' : ''}" data-x="${id}" data-n="${i}"><span class="num">${i + 1}</span>${a ? `<button class="av" data-a="recopier" aria-label="Recopier la dernière fois : ${fr(a.kg)} kilos, ${a.reps} répétitions">${fr(a.kg)} × ${a.reps}</button>` : '<span class="av">aucune</span>'}<input data-c="kg" inputmode="decimal" enterkeyhint="next" autocomplete="off" maxlength="6" value="${esc(s.kg)}" placeholder="${q.kg !== null ? fr(q.kg) : 'kg'}" aria-label="${esc(x.nom)}, série ${i + 1}, kilos"><input data-c="reps" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="3" value="${esc(s.reps)}" placeholder="${q.reps ?? 'reps'}" aria-label="${esc(x.nom)}, série ${i + 1}, répétitions"><button class="coche" data-a="cocher" aria-pressed="${!!s.ok}" aria-label="Valider la série ${i + 1}">${ico(I.check)}</button></div>`;
   }).join('');
-  return `<section class="carte exercice" id="x-${id}"><button class="entete" data-a="fiche" data-id="${id}" aria-label="Voir la technique : ${esc(x.nom)}">${vignette(id)}<span><b>${esc(x.nom)}</b><span class="gris">${esc(x.zone)}. Objectif : ${p.repsMin} à ${p.repsMax}</span></span>${ico(I.suite)}</button><input class="noteexo" data-c="reglage" data-id="${id}" value="${esc(D.reglages[id])}" placeholder="Ajoute tes réglages : siège, dossier…" aria-label="Mes réglages, ${esc(x.nom)}" autocomplete="off" maxlength="80"><p class="tempsrepos">${ico(I.montre)}Repos : ${dureeRepos(p.repos)}</p>${conseil(id)}<div><div class="serie titres" aria-hidden="true"><span>Série</span><span>Dernière fois</span><span>Kilos</span><span>Reps</span><span></span></div>${rangs}</div><div class="senti" ${e.sets[id].every(s => s.ok) ? '' : 'hidden'}>${questionSenti(id)}</div></section>`;
+  return `<section class="carte exercice" id="x-${id}"><button class="entete" data-a="fiche" data-id="${id}" aria-label="Voir la technique : ${esc(x.nom)}">${vignette(id)}<span><b>${esc(x.nom)}</b><span class="gris">${esc(x.zone)}. Objectif : ${fourchette(q0)}</span></span>${ico(I.suite)}</button><input class="noteexo" data-c="reglage" data-id="${id}" value="${esc(D.reglages[id])}" placeholder="Ajoute tes réglages : siège, dossier…" aria-label="Mes réglages, ${esc(x.nom)}" autocomplete="off" maxlength="80"><p class="tempsrepos">${ico(I.montre)}Repos : ${dureeRepos(q0.repos)}</p>${conseil(id)}<div><div class="serie titres" aria-hidden="true"><span>Série</span><span>Dernière fois</span><span>Kilos</span><span>Reps</span><span></span></div>${rangs}</div><div class="senti" ${e.sets[id].every(s => s.ok) ? '' : 'hidden'}>${questionSenti(id)}</div></section>`;
 }
 /* Met à jour ce qui dépend des séries sans redessiner l'écran : rien ne bouge sous le doigt. */
 function majSeance() {
@@ -318,7 +321,7 @@ async function restaurer(f) {
 
 /* ---------- actions ---------- */
 function commencer(l) {
-  const go = () => { const p = moi(); D.encours = { id: 's' + Date.now(), qui: D.moi, seance: l, date: new Date().toISOString(), sets: Object.fromEntries(p.seances[l].map(id => [id, Array.from({ length: p.series }, () => ({ kg: '', reps: '', ok: false }))])), senti: {}, reposFin: null }; positions.seance = 0; garder(); aller('seance'); };
+  const go = () => { const p = moi(); D.encours = { id: 's' + Date.now(), qui: D.moi, seance: l, date: new Date().toISOString(), sets: Object.fromEntries(p.seances[l].map(id => [id, Array.from({ length: dose(p, id).series }, () => ({ kg: '', reps: '', ok: false }))])), senti: {}, reposFin: null }; positions.seance = 0; garder(); aller('seance'); };
   if (!moi().actif) return;
   if (D.encours) demander('Une séance est déjà en cours', `La séance ${D.encours.seance} n’est pas enregistrée.`, [{ nom: 'La reprendre', faire: () => aller('seance') }, { nom: 'L’abandonner et commencer', style: 'danger', faire: go }]); else go();
 }
@@ -332,7 +335,7 @@ function cocher(rang) {
     if (!okK || !okR) { (okK ? r : k).focus(); dire(okK ? 'Note tes répétitions pour valider.' : 'Note tes kilos pour valider.'); return; }
     s.kg = fr(kg); s.reps = String(reps); s.ok = true; k.value = s.kg; r.value = s.reps;
     document.activeElement?.blur?.(); preparerSon(); vibrer(12); sonne = false;
-    e.reposTotal = moi().repos * 1000; e.reposFin = nbFaites(e) < nbTotal(e) ? Date.now() + e.reposTotal : null;
+    e.reposTotal = dose(moi(), id).repos * 1000; e.reposFin = nbFaites(e) < nbTotal(e) ? Date.now() + e.reposTotal : null;
   }
   e.dernier = id; garder();
   const carte = rang.closest('.carte'), fini = e.sets[id].every(q => q.ok);

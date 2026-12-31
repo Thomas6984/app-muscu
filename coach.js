@@ -37,11 +37,23 @@ function defauts(p) {
     if (!borne(q.series, 1, 6)) L.push(`${q.nom} : indique entre 1 et 6 séries.`);
     if (!borne(q.repsMin, 1, 30) || !borne(q.repsMax, 1, 30) || +q.repsMin > +q.repsMax) L.push(`${q.nom} : vérifie les répétitions (de 1 à 30, le minimum avant le maximum).`);
     if (!borne(q.repos, 15, 300)) L.push(`${q.nom} : le repos doit être entre 15 et 300 secondes.`);
+    for (const id of new Set(Object.values(q.seances).flat())) {
+      const o = q.doses?.[id]; if (!o) continue;
+      const d = dose(q, id), n = `${q.nom}, ${p.exercices[id]?.nom}`;
+      if (Object.values(o).some(v => String(v ?? '').trim() && nombre(v) === null) || !borne(d.series, 1, 6) || !borne(d.repsMin, 1, 30) || !borne(d.repsMax, 1, 30) || d.repsMin > d.repsMax || !borne(d.repos, 15, 300)) L.push(`${n} : vérifie les séries (1 à 6), les répétitions (1 à 30, le minimum avant le maximum) et le repos (15 à 300 secondes).`);
+    }
   }
   return [...new Set(L)];
 }
+/* Ne garde que les réglages remplis, pour des exercices encore au programme. */
+function rangerDoses(q) {
+  const ids = new Set(Object.values(q.seances).flat()), D2 = {};
+  for (const [id, o] of Object.entries(q.doses || {})) { const v = Object.fromEntries(Object.entries(o || {}).map(([c, x]) => [c, nombre(x)]).filter(([c, x]) => x !== null && ['series', 'repsMin', 'repsMax', 'repos'].includes(c))); if (ids.has(id) && Object.keys(v).length) D2[id] = v; }
+  if (Object.keys(D2).length) q.doses = D2; else delete q.doses;
+}
+const resumeDose = (p, id) => { const d = dose(p, id); return `${d.series ?? '?'} × ${d.repsMin === d.repsMax ? d.repsMax ?? '?' : `${d.repsMin ?? '?'}-${d.repsMax ?? '?'}`}, repos ${d.repos ? dureeRepos(d.repos) : '?'}`; };
 function mettreEnPlace(p) {
-  for (const q of Object.values(p.profils)) { for (const c of ['series', 'repsMin', 'repsMax', 'repos']) if (q[c] !== undefined) q[c] = nombre(q[c]) ?? undefined; q.echauffement ||= ''; q.cardio ||= ''; }
+  for (const q of Object.values(p.profils)) { for (const c of ['series', 'repsMin', 'repsMax', 'repos']) if (q[c] !== undefined) q[c] = nombre(q[c]) ?? undefined; q.echauffement ||= ''; q.cardio ||= ''; rangerDoses(q); }
   return p;
 }
 
@@ -126,7 +138,7 @@ Object.assign(ecrans, {
   reglerprofil(k) {
     const p = B().profils[k]; if (!p || !acces()) return ecrans.coach();
     const b = `profils.${k}.`;
-    return haut('Programme de ' + p.nom, { retour: 'coach' }) + `<div class="corps avecbarre"><section class="carte"><h2>Ton mot</h2>${champ(b + 'mot.titre', 'Titre', p.mot.titre)}${champ(b + 'mot.texte', 'Message', p.mot.texte, { long: 1 })}</section><section class="carte"><h2>${p.actif ? 'Séances ouvertes' : 'Séances fermées'}</h2><p class="gris">${p.actif ? 'Elle peut commencer ses séances.' : 'Elle voit les fiches, mais ne peut pas commencer de séance.'}</p><button class="btn clair" data-a="ouvrir" data-k="${k}">${p.actif ? 'Fermer ses séances' : 'Ouvrir ses séances'}</button></section>${p.actif ? `<section class="carte"><h2>Objectifs</h2><div class="deux">${champ(b + 'series', 'Séries', p.series, { num: 1 })}${champ(b + 'repos', 'Repos (secondes)', p.repos, { num: 1 })}${champ(b + 'repsMin', 'Répétitions, minimum', p.repsMin, { num: 1 })}${champ(b + 'repsMax', 'Répétitions, maximum', p.repsMax, { num: 1 })}</div>${champ(b + 'echauffement', 'Échauffement', p.echauffement)}${champ(b + 'cardio', 'Fin de séance', p.cardio)}</section>` : ''}${Object.entries(p.seances).map(([l, L]) => `<section class="carte"><h2>Séance ${l}</h2><div class="ordre" data-k="${k}" data-l="${l}">${L.map((id, i) => `<div><button class="poignee" data-n="${i}" aria-label="Déplacer ${esc(B().exercices[id]?.nom)}, position ${i + 1} sur ${L.length}. Flèches haut et bas au clavier.">${ico('M5 8h14M5 12h14M5 16h14')}</button><span>${esc(B().exercices[id]?.nom)}</span><button class="rond" data-a="remplacer" data-k="${k}" data-l="${l}" data-n="${i}" aria-label="Remplacer ${esc(B().exercices[id]?.nom)}">${ico('M4 8h15l-4-4M20 16H5l4 4')}</button><button class="rond rouge" data-a="retirer" data-k="${k}" data-l="${l}" data-n="${i}" aria-label="Retirer ${esc(B().exercices[id]?.nom)}">${ico('M6 6l12 12M18 6L6 18')}</button></div>`).join('')}</div><button class="btn clair" data-a="ajouter" data-k="${k}" data-l="${l}">Ajouter un exercice</button></section>`).join('')}</div>${barrePublier()}`;
+    return haut('Programme de ' + p.nom, { retour: 'coach' }) + `<div class="corps avecbarre"><section class="carte"><h2>Ton mot</h2>${champ(b + 'mot.titre', 'Titre', p.mot.titre)}${champ(b + 'mot.texte', 'Message', p.mot.texte, { long: 1 })}</section><section class="carte"><h2>${p.actif ? 'Séances ouvertes' : 'Séances fermées'}</h2><p class="gris">${p.actif ? 'Elle peut commencer ses séances.' : 'Elle voit les fiches, mais ne peut pas commencer de séance.'}</p><button class="btn clair" data-a="ouvrir" data-k="${k}">${p.actif ? 'Fermer ses séances' : 'Ouvrir ses séances'}</button></section>${p.actif ? `<section class="carte"><h2>Objectifs de base</h2><p class="gris">Valables pour tous les exercices. Pour en régler un à part, touche son nom dans la séance.</p><div class="deux">${champ(b + 'series', 'Séries', p.series, { num: 1 })}${champ(b + 'repos', 'Repos (secondes)', p.repos, { num: 1 })}${champ(b + 'repsMin', 'Répétitions, minimum', p.repsMin, { num: 1 })}${champ(b + 'repsMax', 'Répétitions, maximum', p.repsMax, { num: 1 })}</div>${champ(b + 'echauffement', 'Échauffement', p.echauffement)}${champ(b + 'cardio', 'Fin de séance', p.cardio)}</section>` : ''}${Object.entries(p.seances).map(([l, L]) => `<section class="carte"><h2>Séance ${l}</h2><div class="ordre" data-k="${k}" data-l="${l}">${L.map((id, i) => `<div><button class="poignee" data-n="${i}" aria-label="Déplacer ${esc(B().exercices[id]?.nom)}, position ${i + 1} sur ${L.length}. Flèches haut et bas au clavier.">${ico('M5 8h14M5 12h14M5 16h14')}</button>${p.actif ? `<button class="dose" data-a="doser" data-k="${k}" data-id="${id}"><b>${esc(B().exercices[id]?.nom)}</b><span class="${Object.keys(p.doses?.[id] || {}).length ? 'perso' : ''}">${resumeDose(p, id)}</span></button>` : `<span>${esc(B().exercices[id]?.nom)}</span>`}<button class="rond" data-a="remplacer" data-k="${k}" data-l="${l}" data-n="${i}" aria-label="Remplacer ${esc(B().exercices[id]?.nom)}">${ico('M4 8h15l-4-4M20 16H5l4 4')}</button><button class="rond rouge" data-a="retirer" data-k="${k}" data-l="${l}" data-n="${i}" aria-label="Retirer ${esc(B().exercices[id]?.nom)}">${ico('M6 6l12 12M18 6L6 18')}</button></div>`).join('')}</div><button class="btn clair" data-a="ajouter" data-k="${k}" data-l="${l}">Ajouter un exercice</button></section>`).join('')}</div>${barrePublier()}`;
   },
   reglerexos() {
     if (!acces()) return ecrans.coach();
@@ -240,6 +252,13 @@ Object.assign(actions, {
     if (p.actif) { modifier(q => { q.profils[k].actif = false; }); return afficher(true); }
     demander('Ouvrir ses séances ?', 'Confirme qu’elle a un avis médical favorable pour s’entraîner, puis règle ses objectifs en suivant les limites données.', [{ nom: 'Je confirme, ouvrir', faire: () => { modifier(q => { q.profils[k].actif = true; }); afficher(true); } }, { nom: 'Pas encore', style: 'nu' }]);
   },
+  doser: b => {
+    const { k, id } = b.dataset, p = B().profils[k], o = p.doses?.[id] || {};
+    const c = (cle, nom) => `<div class="champs"><label for="d-${cle}">${nom}</label><input class="champ" id="d-${cle}" data-d="${cle}" data-k="${k}" data-id="${id}" value="${esc(o[cle])}" placeholder="${esc(p[cle])}" inputmode="numeric" maxlength="3" autocomplete="off"></div>`;
+    ouvrirFeuille('dose', B().exercices[id].nom, `<div class="deux">${c('series', 'Séries')}${c('repos', 'Repos (secondes)')}${c('repsMin', 'Répétitions, minimum')}${c('repsMax', 'Répétitions, maximum')}</div><p class="gris">Une case vide garde l’objectif de base, affiché en gris.</p><button class="btn" data-a="fermerDose">Valider</button><button class="btn nu" data-a="viderDose" data-k="${k}" data-id="${id}">Revenir aux objectifs de base</button>`);
+  },
+  fermerDose: () => fermerFeuille(),
+  viderDose: b => { modifier(q => { const d = q.profils[b.dataset.k].doses; if (d) delete d[b.dataset.id]; }); fermerFeuille(); },
   retirer: b => { const { k, l, n } = b.dataset; modifier(q => { q.profils[k].seances[l].splice(+n, 1); }); afficher(true); },
   ajouter: b => { const { k, l } = b.dataset; choisirExo('Ajouter à la séance ' + l, k, l, null); },
   remplacer: b => { const { k, l, n } = b.dataset; choisirExo('Remplacer ' + (B().exercices[B().profils[k].seances[l][+n]]?.nom || 'l’exercice'), k, l, +n); },
@@ -253,11 +272,14 @@ Object.assign(actions, {
   nouvelExo: () => { const id = 'ex' + Date.now().toString(36); modifier(q => { q.exercices[id] = { nom: '', zone: '', ressentir: '', reglage: '', mouvement: '', eviter: '' }; }); aller('reglerexo-' + id); }
 });
 document.addEventListener('input', e => {
-  const c = e.target.dataset.b; if (!c) return;
+  const d = e.target.dataset;
+  if (d.d) { modifier(q => { const T = (q.profils[d.k].doses ??= {}), o = (T[d.id] ??= {}); if (e.target.value.trim()) o[d.d] = e.target.value.trim(); else delete o[d.d]; if (!Object.keys(o).length) delete T[d.id]; }); return; }
+  const c = d.b; if (!c) return;
   modifier(q => { const t = c.split('.'), f = t.pop(); t.reduce((o, x) => o[x], q)[f] = e.target.dataset.num ? (nombre(e.target.value) ?? '') : e.target.value.trim(); });
 });
 
 /* ---------- déplacer un exercice en le glissant ---------- */
+feuille.addEventListener('close', () => { if (route()[0] === 'reglerprofil') afficher(true); });
 function deplacer(zone, de, vers) {
   const { k, l } = zone.dataset; if (de === vers) return;
   modifier(q => { const L = q.profils[k].seances[l]; L.splice(vers, 0, ...L.splice(de, 1)); }); afficher(true);
